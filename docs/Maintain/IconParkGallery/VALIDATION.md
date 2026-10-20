@@ -20,6 +20,8 @@ Catalog tests cover four themes, name/tag queries, 96-item batches, full icon hi
 
 ## Generation
 
+CI initializes the pinned `iconpark` Git submodule during candidate checkout; generator integration fixtures read its metadata and TSX input. Do not update the submodule revision as part of release validation.
+
 Run the Release net10 generator from `.artifacts/bin/Release/net10.0`; its relative paths assume that working directory. Compare two runs. Inspect all changed files and exported icon behavior; do not hand-edit generator output. Run `python3 scripts/release/tests/generator_integration.py -v` after building the Release net10 generator; its external fixtures prove runtime JSON isolation, invalid-source preservation and no unsolicited public catalog API.
 
 Back up Gallery GeneratedFiles outside the repository, regenerate Debug net10 from an empty directory with serialized Rebuild, repeat from empty and compare hashes. Later builds disable compiler output emission to preserve the accepted snapshot.
