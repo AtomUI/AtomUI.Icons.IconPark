@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       SourceRef:
-        description: 'Exact verified source commit (40-character SHA); dispatch ref must point here'
+        description: 'Exact candidate source SHA; candidate builds must dispatch from this commit'
         type: string
         required: true
       PublishToNuget:
@@ -100,10 +100,13 @@ jobs:
   publish:
     if: ${{ inputs.PublishToNuget }}
     runs-on: windows-latest
+    env:
+      PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.SourceRef }}
+          ref: ${{ github.sha }}
+          fetch-depth: 0
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.x'
@@ -118,7 +121,9 @@ jobs:
           DISPATCH_SHA: ${{ github.sha }}
         run: |
           if ($env:CANDIDATE_RUN_ID -notmatch '^\d+$' -or $env:SOURCE_REF -notmatch '^[0-9a-fA-F]{40}$') { throw 'CandidateRunId and full SourceRef are required' }
-          if ((git rev-parse HEAD) -ne $env:SOURCE_REF -or $env:DISPATCH_SHA -ne $env:SOURCE_REF) { throw 'Checkout and dispatch ref must match SourceRef' }
+          if ((git rev-parse HEAD) -ne $env:DISPATCH_SHA) { throw 'Checkout must match the publisher workflow revision' }
+      - name: Test promotion guards
+        run: python -m unittest discover -s scripts/release/tests -p "test_verify_release_artifact.py" -v
       - uses: actions/download-artifact@v7
         with:
           name: NuGetPackages
@@ -129,6 +134,7 @@ jobs:
         shell: pwsh
         env:
           SOURCE_REF: ${{ inputs.SourceRef }}
+          DISPATCH_SHA: ${{ github.sha }}
           CANDIDATE_RUN_ID: ${{ inputs.CandidateRunId }}
           REPOSITORY: ${{ github.repository }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -141,9 +147,9 @@ jobs:
           $run | ConvertTo-Json -Depth 20 | Set-Content (Join-Path $packageDir 'run.json') -Encoding utf8
           [xml]$versions = Get-Content build/Version.props
           $version = [string]$versions.Project.PropertyGroup.IconParkVersion
-          python scripts/release/verify_release_artifact.py $packageDir --source $env:SOURCE_REF --run-id $env:CANDIDATE_RUN_ID --repository $env:REPOSITORY --version $version
+          python scripts/release/verify_release_artifact.py $packageDir --source $env:SOURCE_REF --run-id $env:CANDIDATE_RUN_ID --repository $env:REPOSITORY --version $version --publisher-sha $env:DISPATCH_SHA
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          git fetch origin "refs/tags/v$version:refs/tags/v$version"
+          git fetch origin "refs/tags/v${version}:refs/tags/v${version}"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if ((git cat-file -t "v$version") -ne 'tag' -or (git rev-parse "v$version^{}") -ne $env:SOURCE_REF) { throw 'Annotated release tag must point to candidate source' }
           if ([string]::IsNullOrWhiteSpace($env:NUGET_API_KEY)) { throw 'NUGET_API_KEY is not configured' }
@@ -157,7 +163,7 @@ jobs:
               if ($index.versions -contains $version) {
                 $signed = Join-Path $env:RUNNER_TEMP 'iconpark-official.nupkg'
                 Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/atomui.icons.iconpark/$version/atomui.icons.iconpark.$version.nupkg" -OutFile $signed
-                python scripts/release/verify_release_artifact.py $packageDir --source $env:SOURCE_REF --run-id $env:CANDIDATE_RUN_ID --repository $env:REPOSITORY --version $version --signed-package $signed
+                python scripts/release/verify_release_artifact.py $packageDir --source $env:SOURCE_REF --run-id $env:CANDIDATE_RUN_ID --repository $env:REPOSITORY --version $version --signed-package $signed --publisher-sha $env:DISPATCH_SHA
                 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
                 exit 0
               }
