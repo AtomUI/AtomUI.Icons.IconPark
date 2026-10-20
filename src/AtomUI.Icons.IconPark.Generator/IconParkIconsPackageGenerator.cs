@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 using System.Text.RegularExpressions;
 using AtomUI.Controls;
 using AtomUI.Media;
@@ -19,6 +20,29 @@ public class IconParkIconsPackageGenerator : DefaultIconPackageGenerator
     {
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
     };
+
+    private static readonly JsonSerializerOptions SourceJsonOptions = CreateSourceJsonOptions();
+
+    private static JsonSerializerOptions CreateSourceJsonOptions()
+    {
+        var resolver = new DefaultJsonTypeInfoResolver();
+        resolver.Modifiers.Add(info =>
+        {
+            if (info.Type != typeof(IconMetaInfo)) return;
+            foreach (var property in info.Properties.Where(property =>
+                         property.Name.Equals("icon", StringComparison.OrdinalIgnoreCase) ||
+                         property.Name.Equals("iconType", StringComparison.OrdinalIgnoreCase) ||
+                         property.Name.Equals("creator", StringComparison.OrdinalIgnoreCase)).ToArray())
+                info.Properties.Remove(property);
+        });
+        return new JsonSerializerOptions
+        {
+            PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+            PropertyNameCaseInsensitive = true,
+            NumberHandling = JsonNumberHandling.AllowReadingFromString,
+            TypeInfoResolver = resolver
+        };
+    }
 
     private string _configFilePath;
     public IconParkIconsPackageGenerator(string sourcePath, string targetPath)
@@ -60,11 +84,18 @@ public class IconParkIconsPackageGenerator : DefaultIconPackageGenerator
 
     protected override void PrepareEnvironment()
     {
-        base.PrepareEnvironment();
         if (!File.Exists(_configFilePath))
-        {
             throw new FileNotFoundException($"config file not found: {_configFilePath}");
+        // Validate source metadata before the base generator clears previous output.
+        using var input = File.OpenRead(_configFilePath);
+        var metadata = JsonSerializer.Deserialize<IconMetaInfo[]>(input, SourceJsonOptions)
+                       ?? throw new InvalidDataException("Icon metadata must be an array");
+        foreach (var item in metadata)
+        {
+            if (item is null || string.IsNullOrWhiteSpace(item.Name) || string.IsNullOrWhiteSpace(item.Category))
+                throw new InvalidDataException("Every icon requires a name and category");
         }
+        base.PrepareEnvironment();
     }
 
     protected override IEnumerable<IconFileInfo> ScanIconFilesRecursively(string sourcePath)
@@ -74,12 +105,7 @@ public class IconParkIconsPackageGenerator : DefaultIconPackageGenerator
         var iconSvgFilePath = Path.Combine(Path.Combine(Path.Combine(Path.Combine(sourcePath, "packages"), "react"), "src"), "icons");
         foreach (var element in jsonDocument.RootElement.EnumerateArray())
         {
-            var item = JsonSerializer.Deserialize<IconMetaInfo>(element.GetRawText(), new JsonSerializerOptions()
-            {
-                PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-                PropertyNameCaseInsensitive = true,
-                NumberHandling = JsonNumberHandling.AllowReadingFromString
-            });
+            var item = JsonSerializer.Deserialize<IconMetaInfo>(element.GetRawText(), SourceJsonOptions);
             if (item != null)
             {
                 var name = NormalizeIconName(item.Name);
@@ -257,6 +283,9 @@ public class IconParkIconsPackageGenerator : DefaultIconPackageGenerator
         await output.WriteAsync(Encoding.UTF8.GetBytes(sourceText.ToString()));
     }
     
+    // Gallery metadata is generated below; do not introduce the upstream default public catalog API.
+    protected override Task GenerateIconCatalogAsync() => Task.CompletedTask;
+
     protected override async Task GenerateIconPackageClassesAsync()
     {
         await base.GenerateIconPackageClassesAsync();
@@ -295,12 +324,7 @@ public class IconParkIconsPackageGenerator : DefaultIconPackageGenerator
         
         foreach (var element in jsonDocument.RootElement.EnumerateArray())
         {
-            var item = JsonSerializer.Deserialize<IconMetaInfo>(element.GetRawText(), new JsonSerializerOptions()
-            {
-                PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-                PropertyNameCaseInsensitive = true,
-                NumberHandling = JsonNumberHandling.AllowReadingFromString
-            });
+            var item = JsonSerializer.Deserialize<IconMetaInfo>(element.GetRawText(), SourceJsonOptions);
             if (item != null)
             {
                 item.Name = NormalizeIconName(item.Name);
@@ -314,12 +338,13 @@ public class IconParkIconsPackageGenerator : DefaultIconPackageGenerator
             .OrderBy(group => group.Key)
             .ToList();
         var categories = categoryGroups.Select(group => group.Key);
-        sourceText.AppendLine(@"        Categories = [");
-        foreach (var category in categories)
-        {
-            sourceText.AppendLine($"            {StringLiteral(category)},");
-        }
-        sourceText.AppendLine(@"        ];");
+        var categoryArray = categories.ToArray();
+        var catalogPath = Path.Combine(Path.GetDirectoryName(repoClsFilePath)!, "IconCategoryCatalog.g.cs");
+        var catalog = "// This code is auto generated. Do not modify.\nnamespace IconParkGallery.Models;\npublic static class IconCategoryCatalog\n{\n    public static IReadOnlyList<string> Categories { get; } = Array.AsReadOnly(new string[]\n    {\n";
+        catalog += string.Concat(categoryArray.Select(category => $"        {StringLiteral(category)},\n"));
+        catalog += "    });\n}\n";
+        await File.WriteAllTextAsync(catalogPath, catalog);
+        sourceText.AppendLine("        Categories = IconCategoryCatalog.Categories.ToList();");
         sourceText.AppendLine(@"    }");
         sourceText.AppendLine("");
         sourceText.AppendLine(@"    protected partial List<IconMetaInfo> CreateIconInfos(string? category, IconThemeType iconTheme)");

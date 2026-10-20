@@ -3,4 +3,5 @@
   <Project Path="gallery/IconParkGallery/IconParkGallery.csproj" />
   <Project Path="src/AtomUI.Icons.IconPark.Generator/AtomUI.Icons.IconPark.Generator.csproj" />
   <Project Path="src/AtomUI.Icons.IconPark/AtomUI.Icons.IconPark.csproj" />
+  <Project Path="tests/IconParkGallery.Tests/IconParkGallery.Tests.csproj" />
 </Solution>

@@ -1,0 +1,45 @@
+# IconPark Gallery validation
+
+Use the current `build/Version.props`; historical plan versions are not a source of release truth.
+
+## Local commands
+
+```sh
+python3 scripts/release/resolve_release_version.py --atomui-repo /path/to/AtomUIV6
+python3 -m unittest discover -s scripts/release/tests -p 'test_*.py' -v
+python3 -m unittest discover -s .agents/skills/version-release/tests -p 'test_*.py' -v
+```
+
+For each configuration Debug and Release, restore with `-p:Configuration=<configuration> -p:EmitCompilerGeneratedFiles=false`, build `IconPark.slnx` with `-m:1 -nr:false --no-restore`, and run `dotnet test tests/IconParkGallery.Tests/IconParkGallery.Tests.csproj -c <configuration> --no-build --no-restore`. Record discovered/passed counts; zero tests are not acceptance.
+
+The startup test launches a separate filtered test process before platform initialization, checks Dispatcher.FromThread before and after pure configuration, and requires a deliberately eager AvaloniaObject control to fail. This prevents an already initialized headless application from hiding startup ordering regressions.
+
+Geometry coverage includes the real WorkspaceWindow, titlebar/menu, sidebar/footer separation and collapse behavior at 1300×900, 1040×720 and 520-wide compact windows. A collapsed responsive sidebar intentionally hides its footer. Windows CSD can host its configured titlebar outside the client visual tree; tests observe NotifyConfigureTitleBar without altering production UI.
+
+Catalog tests cover four themes, name/tag queries, 96-item batches, full icon hit targets, visible scrollbars, search/condition scroll reset, route disposal and latest-copy feedback. Community tests preserve the reference content/QR bounds and narrow horizontal/vertical reachability. Overview tests cover runtime Banner resources, dynamic installation strings and internal navigation.
+
+## Generation
+
+Run the Release net10 generator from `.artifacts/bin/Release/net10.0`; its relative paths assume that working directory. Compare two runs. Inspect all changed files and exported icon behavior; do not hand-edit generator output. Run `python3 scripts/release/tests/generator_integration.py -v` after building the Release net10 generator; its external fixtures prove runtime JSON isolation, invalid-source preservation and no unsolicited public catalog API.
+
+Back up Gallery GeneratedFiles outside the repository, regenerate Debug net10 from an empty directory with serialized Rebuild, repeat from empty and compare hashes. Later builds disable compiler output emission to preserve the accepted snapshot.
+
+## Package and CI
+
+Pack only the library into a fresh directory. Validate using `scripts/release/validate_nupkg.py` with exact expected version, AtomUI dependency and source SHA. Then run:
+
+```sh
+python3 scripts/release/smoke_consumer.py /path/to/candidate-feed --version <version> --gallery gallery/IconParkGallery/IconParkGallery.csproj
+```
+
+This reserves the exact IconPark ID for the candidate feed through PackageSourceMapping, restores into an empty temporary cache, checks project.assets.json package type and SHA-512 against the candidate bytes, and compiles net8/net10 consumers plus the full Release Gallery with UsePublishedIconParkPackage=true. Restore the solution with default properties afterwards because the temporary cache is removed. A dirty local draft carries the base HEAD metadata and is not an immutable CI release candidate.
+
+Preflight workflow: SourceRef is the full verified commit; dispatch ref resolves to that SHA; PublishToNuget=false. Promotion: same SourceRef plus successful CandidateRunId and PublishToNuget=true. Validate run.json, manifest, SHA256SUMS and the single package before promotion. A signed NuGet download may add only `.signature.p7s`; existing entries must remain byte-identical. Actual online CI requires separate remote-action authorization.
+
+## Desktop evidence
+
+Use the scripted-visual-acceptance skill. Screenshots/video/helper binaries stay in its registered repository-external temporary directory, are actually viewed, and are removed after textual observations are recorded. Product Banner/Logo/QR assets are permanent application resources, not evidence screenshots.
+
+At normal and compact window sizes, exercise sidebar expand/collapse, beginning/end categories, search/clear, all four themes, real copying, menu/theme/language controls, inner scrolling and boundaries. Preserve Motion and 96-item batches during continuous hover. Event posting alone does not prove arrival or visible state change. Native results cannot be inferred from headless tests; unexecuted platforms and missing evidence remain explicit limitations.
+
+Current execution counts and native observations are recorded in `docs/superpowers/progress/2026-10-20-iconpark-refactor.md`, including any tests or CI checks not run.

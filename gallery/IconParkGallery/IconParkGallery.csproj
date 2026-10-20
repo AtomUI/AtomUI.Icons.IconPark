@@ -10,28 +10,40 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <Compile Remove="$(CompilerGeneratedFilesOutputPath)/**/*.cs"/>
+        <Compile Remove="GeneratedFiles/**/*.cs"/>
     </ItemGroup>
 
     <ItemGroup>
-        <AvaloniaResource Include="Assets/**/*.*"/>
+        <AvaloniaResource Include="Assets/**/*.*"
+                          Exclude="Assets/atomui-iconpark-icons-banner.png"/>
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Avalonia"/>
         <PackageReference Condition="'$(Configuration)' == 'Debug'" Include="AvaloniaUI.DiagnosticsSupport"/>
         <PackageReference Include="AtomUI.Desktop.Controls"/>
+        <PackageReference Include="AtomUI.Icons.AntDesign"/>
+        <PackageReference Include="AtomUI.Toolkits.GalleryBase"/>
         <PackageReference Include="AtomUI.Generator"
                           OutputItemType="Analyzer"
                           ReferenceOutputAssembly="false"
                           PrivateAssets="all"/>
     </ItemGroup>
 
-    <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <ItemGroup>
+        <AssemblyMetadata Include="IconParkVersion" Value="$(IconParkVersion)" />
+        <InternalsVisibleTo Include="IconParkGallery.Tests" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(UsePublishedIconParkPackage)' != 'true' and '$(TargetFramework)' != ''">
+        <ProjectReference Include="../../src/AtomUI.Icons.IconPark/AtomUI.Icons.IconPark.csproj"
+                          SetTargetFramework="TargetFramework=$(TargetFramework)"/>
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(UsePublishedIconParkPackage)' != 'true' and '$(TargetFramework)' == ''">
         <ProjectReference Include="../../src/AtomUI.Icons.IconPark/AtomUI.Icons.IconPark.csproj"/>
     </ItemGroup>
 
-    <ItemGroup Condition="'$(Configuration)' == 'Release'">
+    <ItemGroup Condition="'$(UsePublishedIconParkPackage)' == 'true'">
         <PackageReference Include="AtomUI.Icons.IconPark"/>
     </ItemGroup>
 

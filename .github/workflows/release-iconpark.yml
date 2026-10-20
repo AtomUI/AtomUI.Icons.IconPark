@@ -1,93 +1,166 @@
 name: IconPark Icons Release Pipeline
+
 on:
-   workflow_dispatch:
-      inputs:
-         TargetBranch:
-            description: 'Target branch to build'
-            type: string
-            default: 'main'
-         BuildConfiguration:
-            description: 'Build configuration'
-            type: string
-            default: 'Release'
-         PublishToNuget:
-            description: 'Publish to nuget.org'
-            type: boolean
-            default: false
-env:
-   SOURCE_DIR: ${{ github.workspace }}
-   BASE_OUTPUT_DIR: ${{ github.workspace }}/output
-   LOCAL_NUGET_DIR: ${{ github.workspace }}/nuget
+  workflow_dispatch:
+    inputs:
+      SourceRef:
+        description: 'Exact verified source commit (40-character SHA); dispatch ref must point here'
+        type: string
+        required: true
+      PublishToNuget:
+        description: 'Promote an existing validated candidate without rebuilding'
+        type: boolean
+        default: false
+      CandidateRunId:
+        description: 'Successful candidate workflow run ID (required when publishing)'
+        type: string
+        required: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: iconpark-icons-release
+  cancel-in-progress: false
+
 jobs:
-   BuildAtomUINuget:
-      name: Build IconPark Icons NuGet packages
-      runs-on: windows-latest
-      steps:
-         -  name: Checkout code
-            uses: actions/checkout@v5
-            with:
-               ref: ${{ inputs.TargetBranch }}
-         -  name: Setup .NET 10
-            uses: actions/setup-dotnet@v5
-            with:
-               dotnet-version: '10.0.x'
-         -  name: Create local NuGet feed
-            run: |
-               $localFeedPath = $env:LOCAL_NUGET_DIR
-               New-Item -Path $localFeedPath -ItemType Directory -Force | Out-Null
-               Write-Output "Local NuGet feed created at: $localFeedPath"
-               dotnet nuget add source $localFeedPath --name local-feed
-               $sources = dotnet nuget list source
-               if ($sources -match "local-feed") {
-                  Write-Output "Local feed added successfully"
-               } else {
-                  Write-Error "Failed to add local feed"
-                  exit 1
-               }
-         -  name: Build AtomUI.Icons.IconPark projects
-            shell: pwsh
-            run: |
-               # Build AtomUI.Icons.IconPark project
-               dotnet build --configuration ${{ inputs.BuildConfiguration }} ./src/AtomUI.Icons.IconPark/AtomUI.Icons.IconPark.csproj
-         -  name: Create IconPark Icons NuGet packages
-            shell: pwsh
-            run: |
-               $projects = @(
-                  "./src/AtomUI.Icons.IconPark/AtomUI.Icons.IconPark.csproj"
-               )
-               foreach ($project in $projects) {
-                  dotnet pack --no-build --output $env:BASE_OUTPUT_DIR --configuration ${{ inputs.BuildConfiguration }} $project
-               }
-               $packages = Get-ChildItem -Path $env:BASE_OUTPUT_DIR -Filter *.nupkg -Recurse -File
-               foreach ($pkg in $packages) {
-                  try {
-                     dotnet nuget push $pkg.FullName --source $env:LOCAL_NUGET_DIR
-                     if ($LASTEXITCODE -ne 0) {
-                        Write-Warning "pushed nuget package: $($pkg.Name)"
-                     }
-                  }
-                  catch {
-                      Write-Error "push $($pkg.Name) error: $_"
-                  }
-               }
-         -  name: Upload NuGet artifacts
-            uses: actions/upload-artifact@v6
-            with:
-               name: NuGetPackages
-               path: ${{ env.BASE_OUTPUT_DIR }}/*.nupkg
-         -  name: Publish to nuget.org
-            if: ${{ inputs.PublishToNuget == true }}
-            shell: pwsh
-            run: |
-               $packages = Get-ChildItem -Path $env:BASE_OUTPUT_DIR -Filter *.nupkg -Recurse -File
-               foreach ($pkg in $packages) {
-                  try {
-                     dotnet nuget push $pkg --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
-                     if ($LASTEXITCODE -ne 0) {
-                        Write-Warning "pushed nuget package: $($pkg.Name)"
-                     }
-                  }
-                  catch {
-                      Write-Error "push $($pkg.Name) error: $_"
-                  }
-               }
+  build_candidate:
+    if: ${{ !inputs.PublishToNuget }}
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.SourceRef }}
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+      - name: Verify immutable source and aligned versions
+        shell: pwsh
+        env:
+          SOURCE_REF: ${{ inputs.SourceRef }}
+          DISPATCH_SHA: ${{ github.sha }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:SOURCE_REF -notmatch '^[0-9a-fA-F]{40}$') { throw 'SourceRef must be a full commit SHA' }
+          if ((git rev-parse HEAD) -ne $env:SOURCE_REF -or $env:DISPATCH_SHA -ne $env:SOURCE_REF) { throw 'Checkout and dispatch ref must match SourceRef' }
+          [xml]$versions = Get-Content build/Version.props
+          if ($versions.Project.PropertyGroup.IconParkVersion -ne $versions.Project.PropertyGroup.AtomUIVersion) { throw 'IconPark and AtomUI versions must match' }
+      - name: Test release tools
+        run: python -m unittest discover -s scripts/release/tests -p "test_*.py" -v
+      - name: Build and test both configurations
+        shell: pwsh
+        run: |
+          foreach ($configuration in @('Debug', 'Release')) {
+            dotnet restore IconPark.slnx -p:Configuration=$configuration -p:EmitCompilerGeneratedFiles=false
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            dotnet build IconPark.slnx -c $configuration --no-restore -m:1 -nr:false -p:EmitCompilerGeneratedFiles=false
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            dotnet test tests/IconParkGallery.Tests/IconParkGallery.Tests.csproj -c $configuration --no-build --no-restore
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Test generator source validation
+        run: python scripts/release/tests/generator_integration.py -v
+      - name: Pack once, validate and record candidate identity
+        shell: pwsh
+        env:
+          SOURCE_REF: ${{ inputs.SourceRef }}
+          CANDIDATE_RUN_ID: ${{ github.run_id }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $packageDir = Join-Path $env:RUNNER_TEMP 'iconpark-candidate'
+          New-Item -ItemType Directory -Path $packageDir | Out-Null
+          [xml]$versions = Get-Content build/Version.props
+          $version = [string]$versions.Project.PropertyGroup.IconParkVersion
+          $atomui = [string]$versions.Project.PropertyGroup.AtomUIVersion
+          dotnet pack src/AtomUI.Icons.IconPark/AtomUI.Icons.IconPark.csproj -c Release --no-build --no-restore -o $packageDir
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/release/validate_nupkg.py $packageDir --expected-version $version --expected-atomui-version $atomui --expected-commit $env:SOURCE_REF
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/release/smoke_consumer.py $packageDir --version $version --gallery gallery/IconParkGallery/IconParkGallery.csproj
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $package = Get-ChildItem $packageDir -Filter '*.nupkg'
+          $hash = (Get-FileHash $package.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $($package.Name)" | Set-Content (Join-Path $packageDir 'SHA256SUMS') -Encoding ascii
+          @{
+            package_id = 'AtomUI.Icons.IconPark'; version = $version; atomui_version = $atomui
+            avalonia_version = [string]$versions.Project.PropertyGroup.AvaloniaVersion
+            source_commit = $env:SOURCE_REF; run_id = $env:CANDIDATE_RUN_ID; package_sha256 = $hash
+          } | ConvertTo-Json | Set-Content (Join-Path $packageDir 'release-manifest.json') -Encoding utf8
+      - uses: actions/upload-artifact@v7
+        with:
+          name: NuGetPackages
+          path: ${{ runner.temp }}/iconpark-candidate/*
+          if-no-files-found: error
+
+  publish:
+    if: ${{ inputs.PublishToNuget }}
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.SourceRef }}
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+      - name: Require candidate identity
+        shell: pwsh
+        env:
+          CANDIDATE_RUN_ID: ${{ inputs.CandidateRunId }}
+          SOURCE_REF: ${{ inputs.SourceRef }}
+          DISPATCH_SHA: ${{ github.sha }}
+        run: |
+          if ($env:CANDIDATE_RUN_ID -notmatch '^\d+$' -or $env:SOURCE_REF -notmatch '^[0-9a-fA-F]{40}$') { throw 'CandidateRunId and full SourceRef are required' }
+          if ((git rev-parse HEAD) -ne $env:SOURCE_REF -or $env:DISPATCH_SHA -ne $env:SOURCE_REF) { throw 'Checkout and dispatch ref must match SourceRef' }
+      - uses: actions/download-artifact@v7
+        with:
+          name: NuGetPackages
+          run-id: ${{ inputs.CandidateRunId }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/iconpark-candidate
+      - name: Verify run provenance, tag and artifact; publish without rebuilding
+        shell: pwsh
+        env:
+          SOURCE_REF: ${{ inputs.SourceRef }}
+          CANDIDATE_RUN_ID: ${{ inputs.CandidateRunId }}
+          REPOSITORY: ${{ github.repository }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $packageDir = Join-Path $env:RUNNER_TEMP 'iconpark-candidate'
+          $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json' }
+          $run = Invoke-RestMethod -Headers $headers "https://api.github.com/repos/$env:REPOSITORY/actions/runs/$env:CANDIDATE_RUN_ID"
+          $run | ConvertTo-Json -Depth 20 | Set-Content (Join-Path $packageDir 'run.json') -Encoding utf8
+          [xml]$versions = Get-Content build/Version.props
+          $version = [string]$versions.Project.PropertyGroup.IconParkVersion
+          python scripts/release/verify_release_artifact.py $packageDir --source $env:SOURCE_REF --run-id $env:CANDIDATE_RUN_ID --repository $env:REPOSITORY --version $version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git fetch origin "refs/tags/v$version:refs/tags/v$version"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git cat-file -t "v$version") -ne 'tag' -or (git rev-parse "v$version^{}") -ne $env:SOURCE_REF) { throw 'Annotated release tag must point to candidate source' }
+          if ([string]::IsNullOrWhiteSpace($env:NUGET_API_KEY)) { throw 'NUGET_API_KEY is not configured' }
+          $package = Get-ChildItem $packageDir -Filter '*.nupkg'
+          dotnet nuget push $package.FullName --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json
+          if ($LASTEXITCODE -ne 0) { throw 'Push failed or was ambiguous; query NuGet before retrying' }
+          $indexUrl = 'https://api.nuget.org/v3-flatcontainer/atomui.icons.iconpark/index.json'
+          for ($attempt = 0; $attempt -lt 60; $attempt++) {
+            try {
+              $index = Invoke-RestMethod $indexUrl
+              if ($index.versions -contains $version) {
+                $signed = Join-Path $env:RUNNER_TEMP 'iconpark-official.nupkg'
+                Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/atomui.icons.iconpark/$version/atomui.icons.iconpark.$version.nupkg" -OutFile $signed
+                python scripts/release/verify_release_artifact.py $packageDir --source $env:SOURCE_REF --run-id $env:CANDIDATE_RUN_ID --repository $env:REPOSITORY --version $version --signed-package $signed
+                if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                exit 0
+              }
+            } catch { Write-Warning 'NuGet visibility check temporarily unavailable' }
+            Start-Sleep -Seconds 10
+          }
+          throw 'Publication visibility unconfirmed; query NuGet before retrying'

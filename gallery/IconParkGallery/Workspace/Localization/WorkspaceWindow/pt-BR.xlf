@@ -1,90 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
-<xliff version="2.1" srcLang="en-US" trgLang="pt-BR" xmlns="urn:oasis:names:tc:xliff:document:2.0">
+<?xml version='1.0' encoding='utf-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.1" srcLang="en-US" trgLang="pt-BR">
   <file id="IconParkGallery.Localization.WorkspaceWindowLangResourceKind">
-    <unit id="MenuItemAppearance">
-      <segment>
-        <source>Appearance</source>
-        <target state="translated">Aparência</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemCompactMode">
-      <segment>
-        <source>Compact Mode</source>
-        <target state="translated">Modo compacto</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemDarkMode">
-      <segment>
-        <source>Dark Mode</source>
-        <target state="translated">Modo escuro</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnableFullScreen">
-      <segment>
-        <source>Enable FullScreen</source>
-        <target state="translated">Ativar tela cheia</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnableMaximize">
-      <segment>
-        <source>Enable Maximize</source>
-        <target state="translated">Ativar maximizar</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnableMinimize">
-      <segment>
-        <source>Enable Minimize</source>
-        <target state="translated">Ativar minimizar</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnableMotion">
-      <segment>
-        <source>Enable Motion</source>
-        <target state="translated">Ativar movimento</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnableMove">
-      <segment>
-        <source>Enable Move</source>
-        <target state="translated">Ativar mover</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnablePin">
-      <segment>
-        <source>Enable Pin</source>
-        <target state="translated">Ativar fixar</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnableResize">
-      <segment>
-        <source>Enable Resize</source>
-        <target state="translated">Ativar redimensionar</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnableWaveSpirit">
-      <segment>
-        <source>Enable WaveSpirit</source>
-        <target state="translated">Ativar WaveSpirit</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemFollowSystem">
-      <segment>
-        <source>Follow System</source>
-        <target state="translated">Seguir sistema</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemLanguage">
-      <segment>
-        <source>Language</source>
-        <target state="translated">Idioma</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemLightMode">
-      <segment>
-        <source>Light Mode</source>
-        <target state="translated">Modo claro</target>
-      </segment>
-    </unit>
     <unit id="MenuItemSettings">
       <segment>
         <source>Settings</source>
@@ -97,22 +13,370 @@
         <target state="translated">Tema</target>
       </segment>
     </unit>
-    <unit id="MenuItemThemeSettings">
+    <unit id="MenuItemLanguage">
       <segment>
-        <source>Theme Settings</source>
-        <target state="translated">Configurações de tema</target>
+        <source>Language</source>
+        <target state="translated">Language</target>
       </segment>
     </unit>
     <unit id="MenuItemWindowOptions">
       <segment>
         <source>Window Options</source>
-        <target state="translated">Opções da janela</target>
+        <target state="translated">Janela Opções</target>
       </segment>
     </unit>
-    <unit id="WindowTitle">
+    <unit id="MenuItemEnableFullScreen">
       <segment>
-        <source>IconPark Icons Gallery</source>
-        <target state="translated">IconPark Icons Gallery</target>
+        <source>Enable FullScreen</source>
+        <target state="translated">Ativar FullScreen</target>
+      </segment>
+    </unit>
+    <unit id="MenuItemEnablePin">
+      <segment>
+        <source>Enable Pin</source>
+        <target state="translated">Ativar Pin</target>
+      </segment>
+    </unit>
+    <unit id="MenuItemEnableMinimize">
+      <segment>
+        <source>Enable Minimize</source>
+        <target state="translated">Ativar Minimize</target>
+      </segment>
+    </unit>
+    <unit id="MenuItemEnableMaximize">
+      <segment>
+        <source>Enable Maximize</source>
+        <target state="translated">Ativar Maximize</target>
+      </segment>
+    </unit>
+    <unit id="MenuItemEnableMove">
+      <segment>
+        <source>Enable Move</source>
+        <target state="translated">Ativar Move</target>
+      </segment>
+    </unit>
+    <unit id="MenuItemEnableResize">
+      <segment>
+        <source>Enable Resize</source>
+        <target state="translated">Ativar Resize</target>
+      </segment>
+    </unit>
+    <unit id="MenuItemDarkMode">
+      <segment>
+        <source>Dark Mode</source>
+        <target state="translated">Dark Modo</target>
+      </segment>
+    </unit>
+    <unit id="MenuItemCompactMode">
+      <segment>
+        <source>Compact Mode</source>
+        <target state="translated">Compacto Modo</target>
+      </segment>
+    </unit>
+    <unit id="MenuItemEnableMotion">
+      <segment>
+        <source>Enable Motion</source>
+        <target state="translated">Ativar Motion</target>
+      </segment>
+    </unit>
+    <unit id="MenuItemEnableWaveSpirit">
+      <segment>
+        <source>Enable WaveSpirit</source>
+        <target state="translated">Ativar WaveSpirit</target>
+      </segment>
+    </unit>
+    <unit id="NavigationIconThemeOutlined">
+      <segment>
+        <source>Outlined</source>
+        <target state="translated">Contorno</target>
+      </segment>
+    </unit>
+    <unit id="NavigationIconThemeFilled">
+      <segment>
+        <source>Filled</source>
+        <target state="translated">Preenchido</target>
+      </segment>
+    </unit>
+<unit id="NavigationIconThemeTwoTone">
+      <segment>
+        <source>Two tone</source>
+        <target state="translated">Duas tonalidades</target>
+      </segment>
+    </unit>
+    <unit id="NavigationCategoryLabel">
+      <segment>
+        <source>Category:</source>
+        <target state="translated">Categoria:</target>
+      </segment>
+    </unit>
+    <unit id="NavigationOverview">
+      <segment>
+        <source>Overview</source>
+        <target state="translated">Visão geral</target>
+      </segment>
+    </unit>
+    <unit id="NavigationCommunity">
+      <segment>
+        <source>Community</source>
+        <target state="translated">Comunidade</target>
+      </segment>
+    </unit>
+    <unit id="NavigationCategories">
+      <segment>
+        <source>Categories</source>
+        <target state="translated">Categorias</target>
+      </segment>
+    </unit>
+    <unit id="CollapseNavigation">
+      <segment>
+        <source>Collapse navigation</source>
+        <target state="translated">Recolher navegação</target>
+      </segment>
+    </unit>
+    <unit id="ExpandNavigation">
+      <segment>
+        <source>Expand navigation</source>
+        <target state="translated">Expandir navegação</target>
+      </segment>
+    </unit>
+<unit id="NavigationIconThemeMultiColor">
+      <segment>
+        <source>MultiColor</source>
+        <target state="translated">Multicolorido</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryAbstract">
+      <segment>
+        <source>Abstract</source>
+        <target state="translated">Abstrato</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryAnimals">
+      <segment>
+        <source>Animals</source>
+        <target state="translated">Animais</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryArrows">
+      <segment>
+        <source>Arrows</source>
+        <target state="translated">Setas</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryBaby">
+      <segment>
+        <source>Baby</source>
+        <target state="translated">Bebê</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryBase">
+      <segment>
+        <source>Base</source>
+        <target state="translated">Base</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryBrand">
+      <segment>
+        <source>Brand</source>
+        <target state="translated">Marca</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryBuild">
+      <segment>
+        <source>Build</source>
+        <target state="translated">Construção</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryCharacter">
+      <segment>
+        <source>Character</source>
+        <target state="translated">Caracteres</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryCharts">
+      <segment>
+        <source>Charts</source>
+        <target state="translated">Gráficos</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryClothes">
+      <segment>
+        <source>Clothes</source>
+        <target state="translated">Roupas</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryCommunicate">
+      <segment>
+        <source>Communicate</source>
+        <target state="translated">Comunicação</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryComponents">
+      <segment>
+        <source>Components</source>
+        <target state="translated">Componentes</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryConnect">
+      <segment>
+        <source>Connect</source>
+        <target state="translated">Conexão</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryConstellation">
+      <segment>
+        <source>Constellation</source>
+        <target state="translated">Constelação</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryDatas">
+      <segment>
+        <source>Datas</source>
+        <target state="translated">Dados</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryEdit">
+      <segment>
+        <source>Edit</source>
+        <target state="translated">Edição</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryEmoji">
+      <segment>
+        <source>Emoji</source>
+        <target state="translated">Emoji</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryEnergy">
+      <segment>
+        <source>Energy</source>
+        <target state="translated">Energia &amp; vida</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryFoods">
+      <segment>
+        <source>Foods</source>
+        <target state="translated">Alimentos</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryGame">
+      <segment>
+        <source>Game</source>
+        <target state="translated">Jogos</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryGraphics">
+      <segment>
+        <source>Graphics</source>
+        <target state="translated">Formas geométricas</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryHands">
+      <segment>
+        <source>Hands</source>
+        <target state="translated">Gestos</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryHardware">
+      <segment>
+        <source>Hardware</source>
+        <target state="translated">Hardware</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryHealth">
+      <segment>
+        <source>Health</source>
+        <target state="translated">Saúde</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryIndustry">
+      <segment>
+        <source>Industry</source>
+        <target state="translated">Indústria</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryLife">
+      <segment>
+        <source>Life</source>
+        <target state="translated">Vida</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryMakeups">
+      <segment>
+        <source>Makeups</source>
+        <target state="translated">Maquiagem</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryMeasurement">
+      <segment>
+        <source>Measurement</source>
+        <target state="translated">Medição &amp; teste</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryMoney">
+      <segment>
+        <source>Money</source>
+        <target state="translated">Comércio &amp; finanças</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryMusic">
+      <segment>
+        <source>Music</source>
+        <target state="translated">Multimídia &amp; música</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryOffice">
+      <segment>
+        <source>Office</source>
+        <target state="translated">Escritório</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryOperate">
+      <segment>
+        <source>Operate</source>
+        <target state="translated">Ajustes visuais</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryOthers">
+      <segment>
+        <source>Others</source>
+        <target state="translated">Outros</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryPeoples">
+      <segment>
+        <source>Peoples</source>
+        <target state="translated">Pessoas</target>
+      </segment>
+    </unit>
+    <unit id="IconCategorySafe">
+      <segment>
+        <source>Safe</source>
+        <target state="translated">Segurança &amp; proteção</target>
+      </segment>
+    </unit>
+    <unit id="IconCategorySports">
+      <segment>
+        <source>Sports</source>
+        <target state="translated">Esportes</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryTime">
+      <segment>
+        <source>Time</source>
+        <target state="translated">Hora &amp; data</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryTravel">
+      <segment>
+        <source>Travel</source>
+        <target state="translated">Viagem &amp; transporte</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryWeather">
+      <segment>
+        <source>Weather</source>
+        <target state="translated">Clima</target>
       </segment>
     </unit>
   </file>

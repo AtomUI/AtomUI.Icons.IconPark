@@ -1,5 +1,5 @@
 // This code is auto generated. Do not modify.
-// Generated Date: 2026-05-14
+// Generated Date: 2026-10-20
 #nullable enable
 
 using System.Collections.Generic;
@@ -11,47 +11,7 @@ public partial class IconMetaInfoRepository
 {
     public IconMetaInfoRepository()
     {
-        Categories = [
-            "Abstract",
-            "Animals",
-            "Arrows",
-            "Baby",
-            "Base",
-            "Brand",
-            "Build",
-            "Character",
-            "Charts",
-            "Clothes",
-            "Communicate",
-            "Components",
-            "Connect",
-            "Constellation",
-            "Datas",
-            "Edit",
-            "Emoji",
-            "Energy",
-            "Foods",
-            "Game",
-            "Graphics",
-            "Hands",
-            "Hardware",
-            "Health",
-            "Industry",
-            "Life",
-            "Makeups",
-            "Measurement",
-            "Money",
-            "Music",
-            "Office",
-            "Operate",
-            "Others",
-            "Peoples",
-            "Safe",
-            "Sports",
-            "Time",
-            "Travel",
-            "Weather",
-        ];
+        Categories = IconCategoryCatalog.Categories.ToList();
     }
 
     protected partial List<IconMetaInfo> CreateIconInfos(string? category, IconThemeType iconTheme)

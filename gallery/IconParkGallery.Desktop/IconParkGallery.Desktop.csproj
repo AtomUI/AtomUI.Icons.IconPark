@@ -20,15 +20,23 @@
         <ApplicationManifest>app.manifest</ApplicationManifest>
     </PropertyGroup>
 
+    <ItemGroup Condition="'$(TargetFramework)' != ''">
+        <ProjectReference Include="../IconParkGallery/IconParkGallery.csproj"
+                          SetTargetFramework="TargetFramework=$(TargetFramework)" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(TargetFramework)' == ''">
+        <ProjectReference Include="../IconParkGallery/IconParkGallery.csproj" />
+    </ItemGroup>
+
     <ItemGroup>
-        <PackageReference Include="Avalonia.Desktop"/>
-        <PackageReference Include="AtomUI.Controls.I18n.PtBR"/>
-        <PackageReference Include="AtomUI.Desktop.Controls.I18n.PtBR"/>
+        <PackageReference Include="Avalonia.Desktop" />
         <PackageReference Include="AtomUI.Generator"
                           OutputItemType="Analyzer"
                           ReferenceOutputAssembly="false"
-                          PrivateAssets="all"/>
-        <ProjectReference Include="../IconParkGallery/IconParkGallery.csproj" />
+                          PrivateAssets="all" />
+        <PackageReference Include="AtomUI.Controls.I18n.PtBR" />
+        <PackageReference Include="AtomUI.Desktop.Controls.I18n.PtBR" />
     </ItemGroup>
 
     <ItemGroup>

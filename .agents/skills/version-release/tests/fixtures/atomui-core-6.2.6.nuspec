@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>AtomUI.Core</id>
+    <version>6.2.6</version>
+    <repository type="git" url="https://github.com/AtomUI/AtomUI.git" commit="6e75aeb452db0782721fdfd893053d90fb37e470" />
+    <dependencies>
+      <group targetFramework="net8.0">
+        <dependency id="Avalonia" version="12.1.4" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net10.0">
+        <dependency id="Avalonia" version="12.1.4" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

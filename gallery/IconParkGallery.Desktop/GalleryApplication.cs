@@ -1,44 +1,13 @@
-using System.Globalization;
 using AtomUI;
-using AtomUI.Desktop.Controls;
-using AtomUI.Localization;
-using AtomUI.Theme;
-using Avalonia.Controls.ApplicationLifetimes;
-using IconParkGallery.Localization;
-
+using IconParkGallery.Workspace.Views;
+using Window = Avalonia.Controls.Window;
 namespace IconParkGallery.Desktop;
-
 public partial class GalleryApplication : BaseGalleryApplication
 {
-    public override void Initialize()
+    public GalleryApplication() { Name = "IconPark Icons Gallery"; }
+    public static void Configure(IAtomUIBuilder builder)
     {
-        base.Initialize();
-        this.UseAtomUI(builder =>
-        {
-            builder.UseLanguages(
-                GalleryLanguageDefaults.Resolve(CultureInfo.CurrentUICulture),
-                [LanguageTags.EnUS, LanguageTags.ZhCN, LanguageTags.ZhTW, LanguageTags.PtBR]);
-            builder.WithInitialTheme(IThemeManager.DEFAULT_THEME_ID);
-            builder.UseAlibabaSansFont();
-            builder.UseDesktopControls();
-            builder.UseGalleryControls();
-        });
-    }
-
-    public GalleryApplication()
-    {
-        Name = "IconPark Icons Gallery";
-    }
-    
-    public override void OnFrameworkInitializationCompleted()
-    {
-        switch (ApplicationLifetime)
-        {
-            case IClassicDesktopStyleApplicationLifetime desktop:
-                desktop.MainWindow = CreateWorkspaceWindow();
-                break;
-        }
-
-        base.OnFrameworkInitializationCompleted();
+        ConfigureCore(builder);
+        builder.UseMainWindow(static _ => Task.FromResult<Window>(new WorkspaceWindow()));
     }
 }

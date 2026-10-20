@@ -1,0 +1,47 @@
+// This code is auto generated. Do not modify.
+namespace IconParkGallery.Models;
+public static class IconCategoryCatalog
+{
+    public static IReadOnlyList<string> Categories { get; } = Array.AsReadOnly(new string[]
+    {
+        "Abstract",
+        "Animals",
+        "Arrows",
+        "Baby",
+        "Base",
+        "Brand",
+        "Build",
+        "Character",
+        "Charts",
+        "Clothes",
+        "Communicate",
+        "Components",
+        "Connect",
+        "Constellation",
+        "Datas",
+        "Edit",
+        "Emoji",
+        "Energy",
+        "Foods",
+        "Game",
+        "Graphics",
+        "Hands",
+        "Hardware",
+        "Health",
+        "Industry",
+        "Life",
+        "Makeups",
+        "Measurement",
+        "Money",
+        "Music",
+        "Office",
+        "Operate",
+        "Others",
+        "Peoples",
+        "Safe",
+        "Sports",
+        "Time",
+        "Travel",
+        "Weather",
+    });
+}

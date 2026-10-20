@@ -1,76 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
-<xliff version="2.1" srcLang="en-US" xmlns="urn:oasis:names:tc:xliff:document:2.0">
+<?xml version='1.0' encoding='utf-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.1" srcLang="en-US">
   <file id="IconParkGallery.Localization.WorkspaceWindowLangResourceKind">
-    <unit id="MenuItemAppearance">
-      <segment>
-        <source>Appearance</source>
-      </segment>
-    </unit>
-    <unit id="MenuItemCompactMode">
-      <segment>
-        <source>Compact Mode</source>
-      </segment>
-    </unit>
-    <unit id="MenuItemDarkMode">
-      <segment>
-        <source>Dark Mode</source>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnableFullScreen">
-      <segment>
-        <source>Enable FullScreen</source>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnableMaximize">
-      <segment>
-        <source>Enable Maximize</source>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnableMinimize">
-      <segment>
-        <source>Enable Minimize</source>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnableMotion">
-      <segment>
-        <source>Enable Motion</source>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnableMove">
-      <segment>
-        <source>Enable Move</source>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnablePin">
-      <segment>
-        <source>Enable Pin</source>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnableResize">
-      <segment>
-        <source>Enable Resize</source>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnableWaveSpirit">
-      <segment>
-        <source>Enable WaveSpirit</source>
-      </segment>
-    </unit>
-    <unit id="MenuItemFollowSystem">
-      <segment>
-        <source>Follow System</source>
-      </segment>
-    </unit>
-    <unit id="MenuItemLanguage">
-      <segment>
-        <source>Language</source>
-      </segment>
-    </unit>
-    <unit id="MenuItemLightMode">
-      <segment>
-        <source>Light Mode</source>
-      </segment>
-    </unit>
     <unit id="MenuItemSettings">
       <segment>
         <source>Settings</source>
@@ -81,9 +11,9 @@
         <source>Theme</source>
       </segment>
     </unit>
-    <unit id="MenuItemThemeSettings">
+    <unit id="MenuItemLanguage">
       <segment>
-        <source>Theme Settings</source>
+        <source>Language</source>
       </segment>
     </unit>
     <unit id="MenuItemWindowOptions">
@@ -91,9 +21,299 @@
         <source>Window Options</source>
       </segment>
     </unit>
-    <unit id="WindowTitle">
+    <unit id="MenuItemEnableFullScreen">
       <segment>
-        <source>IconPark Icons Gallery</source>
+        <source>Enable FullScreen</source>
+      </segment>
+    </unit>
+    <unit id="MenuItemEnablePin">
+      <segment>
+        <source>Enable Pin</source>
+      </segment>
+    </unit>
+    <unit id="MenuItemEnableMinimize">
+      <segment>
+        <source>Enable Minimize</source>
+      </segment>
+    </unit>
+    <unit id="MenuItemEnableMaximize">
+      <segment>
+        <source>Enable Maximize</source>
+      </segment>
+    </unit>
+    <unit id="MenuItemEnableMove">
+      <segment>
+        <source>Enable Move</source>
+      </segment>
+    </unit>
+    <unit id="MenuItemEnableResize">
+      <segment>
+        <source>Enable Resize</source>
+      </segment>
+    </unit>
+    <unit id="MenuItemDarkMode">
+      <segment>
+        <source>Dark Mode</source>
+      </segment>
+    </unit>
+    <unit id="MenuItemCompactMode">
+      <segment>
+        <source>Compact Mode</source>
+      </segment>
+    </unit>
+    <unit id="MenuItemEnableMotion">
+      <segment>
+        <source>Enable Motion</source>
+      </segment>
+    </unit>
+    <unit id="MenuItemEnableWaveSpirit">
+      <segment>
+        <source>Enable WaveSpirit</source>
+      </segment>
+    </unit>
+    <unit id="NavigationIconThemeOutlined">
+      <segment>
+        <source>Outlined</source>
+      </segment>
+    </unit>
+    <unit id="NavigationIconThemeFilled">
+      <segment>
+        <source>Filled</source>
+      </segment>
+    </unit>
+<unit id="NavigationIconThemeTwoTone">
+      <segment>
+        <source>Two tone</source>
+      </segment>
+    </unit>
+    <unit id="NavigationCategoryLabel">
+      <segment>
+        <source>Category:</source>
+      </segment>
+    </unit>
+    <unit id="NavigationOverview">
+      <segment>
+        <source>Overview</source>
+      </segment>
+    </unit>
+    <unit id="NavigationCommunity">
+      <segment>
+        <source>Community</source>
+      </segment>
+    </unit>
+    <unit id="NavigationCategories">
+      <segment>
+        <source>Categories</source>
+      </segment>
+    </unit>
+    <unit id="CollapseNavigation">
+      <segment>
+        <source>Collapse navigation</source>
+      </segment>
+    </unit>
+    <unit id="ExpandNavigation">
+      <segment>
+        <source>Expand navigation</source>
+      </segment>
+    </unit>
+<unit id="NavigationIconThemeMultiColor">
+      <segment>
+        <source>MultiColor</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryAbstract">
+      <segment>
+        <source>Abstract</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryAnimals">
+      <segment>
+        <source>Animals</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryArrows">
+      <segment>
+        <source>Arrows</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryBaby">
+      <segment>
+        <source>Baby</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryBase">
+      <segment>
+        <source>Base</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryBrand">
+      <segment>
+        <source>Brand</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryBuild">
+      <segment>
+        <source>Build</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryCharacter">
+      <segment>
+        <source>Character</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryCharts">
+      <segment>
+        <source>Charts</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryClothes">
+      <segment>
+        <source>Clothes</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryCommunicate">
+      <segment>
+        <source>Communicate</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryComponents">
+      <segment>
+        <source>Components</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryConnect">
+      <segment>
+        <source>Connect</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryConstellation">
+      <segment>
+        <source>Constellation</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryDatas">
+      <segment>
+        <source>Datas</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryEdit">
+      <segment>
+        <source>Edit</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryEmoji">
+      <segment>
+        <source>Emoji</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryEnergy">
+      <segment>
+        <source>Energy</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryFoods">
+      <segment>
+        <source>Foods</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryGame">
+      <segment>
+        <source>Game</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryGraphics">
+      <segment>
+        <source>Graphics</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryHands">
+      <segment>
+        <source>Hands</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryHardware">
+      <segment>
+        <source>Hardware</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryHealth">
+      <segment>
+        <source>Health</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryIndustry">
+      <segment>
+        <source>Industry</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryLife">
+      <segment>
+        <source>Life</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryMakeups">
+      <segment>
+        <source>Makeups</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryMeasurement">
+      <segment>
+        <source>Measurement</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryMoney">
+      <segment>
+        <source>Money</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryMusic">
+      <segment>
+        <source>Music</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryOffice">
+      <segment>
+        <source>Office</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryOperate">
+      <segment>
+        <source>Operate</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryOthers">
+      <segment>
+        <source>Others</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryPeoples">
+      <segment>
+        <source>Peoples</source>
+      </segment>
+    </unit>
+    <unit id="IconCategorySafe">
+      <segment>
+        <source>Safe</source>
+      </segment>
+    </unit>
+    <unit id="IconCategorySports">
+      <segment>
+        <source>Sports</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryTime">
+      <segment>
+        <source>Time</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryTravel">
+      <segment>
+        <source>Travel</source>
+      </segment>
+    </unit>
+    <unit id="IconCategoryWeather">
+      <segment>
+        <source>Weather</source>
       </segment>
     </unit>
   </file>

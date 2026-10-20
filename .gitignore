@@ -198,3 +198,8 @@ output/
 cmake-build-*/
 
 controlgallery/AtomUIGallery/GeneratedFiles/Avalonia.Generators/
+# Shared build output and release tooling
+.artifacts/
+.superpowers/
+!scripts/release/
+!scripts/release/**

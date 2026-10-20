@@ -6,7 +6,7 @@ using IconParkGallery.Controls.DesignTokens;
 namespace IconParkGallery.Controls;
 
 [ControlDesignToken]
-internal class IconGalleryToken : AbstractControlDesignToken
+internal sealed class IconGalleryToken : AbstractControlDesignToken
 {
     public const string ID = "IconGallery";
     

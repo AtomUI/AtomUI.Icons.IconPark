@@ -1,90 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
-<xliff version="2.1" srcLang="en-US" trgLang="zh-TW" xmlns="urn:oasis:names:tc:xliff:document:2.0">
+<?xml version='1.0' encoding='utf-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.1" srcLang="en-US" trgLang="zh-TW">
   <file id="IconParkGallery.Localization.WorkspaceWindowLangResourceKind">
-    <unit id="MenuItemAppearance">
-      <segment>
-        <source>Appearance</source>
-        <target state="translated">外觀模式</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemCompactMode">
-      <segment>
-        <source>Compact Mode</source>
-        <target state="translated">緊湊模式</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemDarkMode">
-      <segment>
-        <source>Dark Mode</source>
-        <target state="translated">暗黑模式</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnableFullScreen">
-      <segment>
-        <source>Enable FullScreen</source>
-        <target state="translated">開啓全屏</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnableMaximize">
-      <segment>
-        <source>Enable Maximize</source>
-        <target state="translated">開啓最大化</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnableMinimize">
-      <segment>
-        <source>Enable Minimize</source>
-        <target state="translated">開啓最小化</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnableMotion">
-      <segment>
-        <source>Enable Motion</source>
-        <target state="translated">開啓動效</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnableMove">
-      <segment>
-        <source>Enable Move</source>
-        <target state="translated">開啓窗口移動</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnablePin">
-      <segment>
-        <source>Enable Pin</source>
-        <target state="translated">開啓窗口固定</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnableResize">
-      <segment>
-        <source>Enable Resize</source>
-        <target state="translated">開啓窗口設置大小</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemEnableWaveSpirit">
-      <segment>
-        <source>Enable WaveSpirit</source>
-        <target state="translated">開啓波浪動畫</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemFollowSystem">
-      <segment>
-        <source>Follow System</source>
-        <target state="translated">跟隨系統</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemLanguage">
-      <segment>
-        <source>Language</source>
-        <target state="translated">語言</target>
-      </segment>
-    </unit>
-    <unit id="MenuItemLightMode">
-      <segment>
-        <source>Light Mode</source>
-        <target state="translated">明亮模式</target>
-      </segment>
-    </unit>
     <unit id="MenuItemSettings">
       <segment>
         <source>Settings</source>
@@ -97,10 +13,10 @@
         <target state="translated">主題</target>
       </segment>
     </unit>
-    <unit id="MenuItemThemeSettings">
+    <unit id="MenuItemLanguage">
       <segment>
-        <source>Theme Settings</source>
-        <target state="translated">主題設定</target>
+        <source>Language</source>
+        <target state="translated">語言</target>
       </segment>
     </unit>
     <unit id="MenuItemWindowOptions">
@@ -109,10 +25,358 @@
         <target state="translated">窗口選項</target>
       </segment>
     </unit>
-    <unit id="WindowTitle">
+    <unit id="MenuItemEnableFullScreen">
       <segment>
-        <source>IconPark Icons Gallery</source>
-        <target state="translated">IconPark 圖標庫</target>
+        <source>Enable FullScreen</source>
+        <target state="translated">開啓全屏</target>
+      </segment>
+    </unit>
+    <unit id="MenuItemEnablePin">
+      <segment>
+        <source>Enable Pin</source>
+        <target state="translated">開啓窗口固定</target>
+      </segment>
+    </unit>
+    <unit id="MenuItemEnableMinimize">
+      <segment>
+        <source>Enable Minimize</source>
+        <target state="translated">開啓最小化</target>
+      </segment>
+    </unit>
+    <unit id="MenuItemEnableMaximize">
+      <segment>
+        <source>Enable Maximize</source>
+        <target state="translated">開啓最大化</target>
+      </segment>
+    </unit>
+    <unit id="MenuItemEnableMove">
+      <segment>
+        <source>Enable Move</source>
+        <target state="translated">開啓窗口移動</target>
+      </segment>
+    </unit>
+    <unit id="MenuItemEnableResize">
+      <segment>
+        <source>Enable Resize</source>
+        <target state="translated">開啓窗口設置大小</target>
+      </segment>
+    </unit>
+    <unit id="MenuItemDarkMode">
+      <segment>
+        <source>Dark Mode</source>
+        <target state="translated">暗黑模式</target>
+      </segment>
+    </unit>
+    <unit id="MenuItemCompactMode">
+      <segment>
+        <source>Compact Mode</source>
+        <target state="translated">緊湊模式</target>
+      </segment>
+    </unit>
+    <unit id="MenuItemEnableMotion">
+      <segment>
+        <source>Enable Motion</source>
+        <target state="translated">開啓動效</target>
+      </segment>
+    </unit>
+    <unit id="MenuItemEnableWaveSpirit">
+      <segment>
+        <source>Enable WaveSpirit</source>
+        <target state="translated">開啓波浪動畫</target>
+      </segment>
+    </unit>
+    <unit id="NavigationIconThemeOutlined">
+      <segment>
+        <source>Outlined</source>
+        <target state="translated">線框</target>
+      </segment>
+    </unit>
+    <unit id="NavigationIconThemeFilled">
+      <segment>
+        <source>Filled</source>
+        <target state="translated">填滿</target>
+      </segment>
+    </unit>
+<unit id="NavigationIconThemeTwoTone">
+      <segment>
+        <source>Two tone</source>
+        <target state="translated">雙色</target>
+      </segment>
+    </unit>
+    <unit id="NavigationCategoryLabel">
+      <segment>
+        <source>Category:</source>
+        <target state="translated">分類:</target>
+      </segment>
+    </unit>
+    <unit id="NavigationOverview">
+      <segment>
+        <source>Overview</source>
+        <target state="translated">概覽</target>
+      </segment>
+    </unit>
+    <unit id="NavigationCommunity">
+      <segment>
+        <source>Community</source>
+        <target state="translated">社群</target>
+      </segment>
+    </unit>
+    <unit id="NavigationCategories">
+      <segment>
+        <source>Categories</source>
+        <target state="translated">分類</target>
+      </segment>
+    </unit>
+    <unit id="CollapseNavigation">
+      <segment>
+        <source>Collapse navigation</source>
+        <target state="translated">收起導航</target>
+      </segment>
+    </unit>
+    <unit id="ExpandNavigation">
+      <segment>
+        <source>Expand navigation</source>
+        <target state="translated">展開導航</target>
+      </segment>
+    </unit>
+<unit id="NavigationIconThemeMultiColor">
+      <segment>
+        <source>MultiColor</source>
+        <target state="translated">多色</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryAbstract">
+      <segment>
+        <source>Abstract</source>
+        <target state="translated">抽象圖形</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryAnimals">
+      <segment>
+        <source>Animals</source>
+        <target state="translated">動物</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryArrows">
+      <segment>
+        <source>Arrows</source>
+        <target state="translated">箭頭方向</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryBaby">
+      <segment>
+        <source>Baby</source>
+        <target state="translated">母嬰兒童</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryBase">
+      <segment>
+        <source>Base</source>
+        <target state="translated">基礎</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryBrand">
+      <segment>
+        <source>Brand</source>
+        <target state="translated">品牌</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryBuild">
+      <segment>
+        <source>Build</source>
+        <target state="translated">建築</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryCharacter">
+      <segment>
+        <source>Character</source>
+        <target state="translated">符號標識</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryCharts">
+      <segment>
+        <source>Charts</source>
+        <target state="translated">數據圖表</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryClothes">
+      <segment>
+        <source>Clothes</source>
+        <target state="translated">服飾</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryCommunicate">
+      <segment>
+        <source>Communicate</source>
+        <target state="translated">交流溝通</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryComponents">
+      <segment>
+        <source>Components</source>
+        <target state="translated">介面組件</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryConnect">
+      <segment>
+        <source>Connect</source>
+        <target state="translated">連結</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryConstellation">
+      <segment>
+        <source>Constellation</source>
+        <target state="translated">星座</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryDatas">
+      <segment>
+        <source>Datas</source>
+        <target state="translated">數據</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryEdit">
+      <segment>
+        <source>Edit</source>
+        <target state="translated">編輯</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryEmoji">
+      <segment>
+        <source>Emoji</source>
+        <target state="translated">表情</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryEnergy">
+      <segment>
+        <source>Energy</source>
+        <target state="translated">能源 &amp; 生命</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryFoods">
+      <segment>
+        <source>Foods</source>
+        <target state="translated">食品</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryGame">
+      <segment>
+        <source>Game</source>
+        <target state="translated">遊戲</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryGraphics">
+      <segment>
+        <source>Graphics</source>
+        <target state="translated">幾何圖形</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryHands">
+      <segment>
+        <source>Hands</source>
+        <target state="translated">手勢動作</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryHardware">
+      <segment>
+        <source>Hardware</source>
+        <target state="translated">硬體</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryHealth">
+      <segment>
+        <source>Health</source>
+        <target state="translated">醫療健康</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryIndustry">
+      <segment>
+        <source>Industry</source>
+        <target state="translated">工業</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryLife">
+      <segment>
+        <source>Life</source>
+        <target state="translated">生活</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryMakeups">
+      <segment>
+        <source>Makeups</source>
+        <target state="translated">化妝美妝</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryMeasurement">
+      <segment>
+        <source>Measurement</source>
+        <target state="translated">測量 &amp; 試驗</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryMoney">
+      <segment>
+        <source>Money</source>
+        <target state="translated">電商財產</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryMusic">
+      <segment>
+        <source>Music</source>
+        <target state="translated">多媒體音樂</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryOffice">
+      <segment>
+        <source>Office</source>
+        <target state="translated">辦公文件</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryOperate">
+      <segment>
+        <source>Operate</source>
+        <target state="translated">美顏調整</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryOthers">
+      <segment>
+        <source>Others</source>
+        <target state="translated">其他</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryPeoples">
+      <segment>
+        <source>Peoples</source>
+        <target state="translated">用戶人名</target>
+      </segment>
+    </unit>
+    <unit id="IconCategorySafe">
+      <segment>
+        <source>Safe</source>
+        <target state="translated">安全 &amp; 防護</target>
+      </segment>
+    </unit>
+    <unit id="IconCategorySports">
+      <segment>
+        <source>Sports</source>
+        <target state="translated">體育運動</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryTime">
+      <segment>
+        <source>Time</source>
+        <target state="translated">時間日期</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryTravel">
+      <segment>
+        <source>Travel</source>
+        <target state="translated">交通旅遊</target>
+      </segment>
+    </unit>
+    <unit id="IconCategoryWeather">
+      <segment>
+        <source>Weather</source>
+        <target state="translated">天氣</target>
       </segment>
     </unit>
   </file>

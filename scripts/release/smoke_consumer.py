@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Compile consumers and the Gallery against the exact candidate package bytes."""
+import argparse
+import base64
+import hashlib
+import json
+import subprocess
+import tempfile
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+def write_source_config(path, feed):
+    path.write_text(f'''<configuration><packageSources><clear />
+<add key="candidate" value="{escape(str(feed.resolve()))}" />
+<add key="nuget" value="https://api.nuget.org/v3/index.json" />
+</packageSources><packageSourceMapping><clear />
+<packageSource key="candidate"><package pattern="AtomUI.Icons.IconPark" /></packageSource>
+<packageSource key="nuget"><package pattern="*" /></packageSource>
+</packageSourceMapping></configuration>''')
+
+def verify_candidate_assets(assets, candidate, version):
+    libraries = json.loads(assets.read_text(encoding='utf-8-sig'))['libraries']
+    library = libraries.get(f'AtomUI.Icons.IconPark/{version}')
+    expected_hash = base64.b64encode(hashlib.sha512(candidate.read_bytes()).digest()).decode()
+    if not library or library.get('type') != 'package' or library.get('sha512') != expected_hash:
+        raise ValueError(f'{assets}: restored IconPark must be the exact candidate package')
+    print(f'Candidate SHA-512 verified: {assets}')
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('feed',type=Path)
+    parser.add_argument('--version',required=True)
+    parser.add_argument('--gallery',type=Path,help='Compile the full Gallery using the candidate PackageReference')
+    args=parser.parse_args()
+    packages = list(args.feed.glob('*.nupkg'))
+    if len(packages) != 1:
+        raise ValueError('Candidate feed must contain exactly one nupkg')
+    candidate = packages[0]
+    with tempfile.TemporaryDirectory(prefix='iconpark-consumer-') as temp:
+        root=Path(temp)
+        config=root/'NuGet.Config'
+        write_source_config(config,args.feed)
+        for framework in ('net8.0','net10.0'):
+            project=root/framework;project.mkdir()
+            (project/'Smoke.csproj').write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>{framework}</TargetFramework><RestorePackagesPath>{escape(str(root/'packages'))}</RestorePackagesPath></PropertyGroup><ItemGroup><PackageReference Include="AtomUI.Icons.IconPark" Version="{escape(args.version)}" /></ItemGroup></Project>''')
+            (project/'Smoke.cs').write_text('''using AtomUI.Controls;
+using AtomUI.Icons.IconPark;
+public static class Smoke {
+ public static IconParkIcon Create(IconThemeType theme) => new AdProduct { IconTheme = theme };
+ public static IconParkIcon[] All() => new[] { Create(IconThemeType.Outlined), Create(IconThemeType.Filled), Create(IconThemeType.TwoTone), Create(IconThemeType.MultiColor) };
+}''')
+            subprocess.run(['dotnet','restore',str(project/'Smoke.csproj'),'--no-cache','--configfile',str(config)],check=True)
+            verify_candidate_assets(project/'obj'/'project.assets.json',candidate,args.version)
+            subprocess.run(['dotnet','build',str(project/'Smoke.csproj'),'--no-restore','-c','Release'],check=True)
+        if args.gallery:
+            properties=['-p:Configuration=Release','-p:UsePublishedIconParkPackage=true',
+                        '-p:EmitCompilerGeneratedFiles=false',f'-p:RestorePackagesPath={root / "packages"}']
+            subprocess.run(['dotnet','restore',str(args.gallery),'--no-cache','--configfile',str(config),*properties],check=True)
+            assets=subprocess.check_output(['dotnet','msbuild',str(args.gallery),'-getProperty:ProjectAssetsFile',*properties],text=True).strip()
+            verify_candidate_assets(Path(assets),candidate,args.version)
+            subprocess.run(['dotnet','build',str(args.gallery),'-c','Release','--no-restore','-m:1','-nr:false',*properties],check=True)
+    return 0
+if __name__=='__main__':raise SystemExit(main())
