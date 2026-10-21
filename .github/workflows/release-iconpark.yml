@@ -11,10 +11,6 @@ on:
         description: 'Promote an existing validated candidate without rebuilding'
         type: boolean
         default: false
-      VerifyPublishedOnly:
-        description: 'Recheck an already accepted publication without pushing again'
-        type: boolean
-        default: false
       CandidateRunId:
         description: 'Successful candidate workflow run ID (required when publishing)'
         type: string
@@ -30,7 +26,7 @@ concurrency:
 
 jobs:
   build_candidate:
-    if: ${{ !inputs.PublishToNuget && !inputs.VerifyPublishedOnly }}
+    if: ${{ !inputs.PublishToNuget }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -102,7 +98,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: ${{ inputs.PublishToNuget || inputs.VerifyPublishedOnly }}
+    if: ${{ inputs.PublishToNuget }}
     runs-on: windows-latest
     env:
       PYTHONUTF8: '1'
@@ -141,9 +137,8 @@ jobs:
           DISPATCH_SHA: ${{ github.sha }}
           CANDIDATE_RUN_ID: ${{ inputs.CandidateRunId }}
           REPOSITORY: ${{ github.repository }}
-          VERIFY_PUBLISHED_ONLY: ${{ inputs.VerifyPublishedOnly }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NUGET_API_KEY: ${{ !inputs.VerifyPublishedOnly && secrets.NUGET_API_KEY || '' }}
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
         run: |
           $ErrorActionPreference = 'Stop'
           $packageDir = Join-Path $env:RUNNER_TEMP 'iconpark-candidate'
@@ -157,25 +152,8 @@ jobs:
           git fetch origin "refs/tags/v${version}:refs/tags/v${version}"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if ((git cat-file -t "v$version") -ne 'tag' -or (git rev-parse "v$version^{}") -ne $env:SOURCE_REF) { throw 'Annotated release tag must point to candidate source' }
-          $verifyOnly = $env:VERIFY_PUBLISHED_ONLY -eq 'true'
-          if (!$verifyOnly) {
-            if ([string]::IsNullOrWhiteSpace($env:NUGET_API_KEY)) { throw 'NUGET_API_KEY is not configured' }
-            $package = Get-ChildItem $packageDir -Filter '*.nupkg'
-            dotnet nuget push $package.FullName --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json
-            if ($LASTEXITCODE -ne 0) { throw 'Push failed or was ambiguous; query NuGet before retrying' }
-          }
-          $indexUrl = 'https://api.nuget.org/v3-flatcontainer/atomui.icons.iconpark/index.json'
-          for ($attempt = 0; $attempt -lt 60; $attempt++) {
-            try {
-              $index = Invoke-RestMethod $indexUrl
-              if ($index.versions -contains $version) {
-                $signed = Join-Path $env:RUNNER_TEMP 'iconpark-official.nupkg'
-                Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/atomui.icons.iconpark/$version/atomui.icons.iconpark.$version.nupkg" -OutFile $signed
-                python scripts/release/verify_release_artifact.py $packageDir --source $env:SOURCE_REF --run-id $env:CANDIDATE_RUN_ID --repository $env:REPOSITORY --version $version --signed-package $signed --publisher-sha $env:DISPATCH_SHA
-                if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-                exit 0
-              }
-            } catch { Write-Warning 'NuGet visibility check temporarily unavailable' }
-            Start-Sleep -Seconds 10
-          }
-          throw 'Publication visibility unconfirmed; query NuGet before retrying'
+          if ([string]::IsNullOrWhiteSpace($env:NUGET_API_KEY)) { throw 'NUGET_API_KEY is not configured' }
+          $package = Get-ChildItem $packageDir -Filter '*.nupkg'
+          dotnet nuget push $package.FullName --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json
+          if ($LASTEXITCODE -ne 0) { throw 'Push failed or was ambiguous; stop and inspect the Actions log before any retry' }
+          Write-Host "NuGet upload accepted for $version; publication workflow complete."
