@@ -33,8 +33,8 @@ def main():
     parser.add_argument('--version',required=True)
     parser.add_argument('--gallery',type=Path,help='Compile the full Gallery using the candidate PackageReference')
     args=parser.parse_args()
-    # Avalonia's background telemetry collector keeps its DLL locked on Windows.
-    # This cache is disposable, so do not launch a process that outlives validation.
+    # Avalonia's telemetry collector and persistent MSBuild workers can keep DLLs
+    # from the temporary package cache locked after a build on Windows.
     consumer_env = {**os.environ, 'AVALONIA_TELEMETRY_OPTOUT': '1'}
     packages = list(args.feed.glob('*.nupkg'))
     if len(packages) != 1:
@@ -53,15 +53,15 @@ public static class Smoke {
  public static IconParkIcon Create(IconThemeType theme) => new AdProduct { IconTheme = theme };
  public static IconParkIcon[] All() => new[] { Create(IconThemeType.Outlined), Create(IconThemeType.Filled), Create(IconThemeType.TwoTone), Create(IconThemeType.MultiColor) };
 }''')
-            subprocess.run(['dotnet','restore',str(project/'Smoke.csproj'),'--no-cache','--configfile',str(config)],check=True,env=consumer_env)
+            subprocess.run(['dotnet','restore',str(project/'Smoke.csproj'),'--no-cache','--configfile',str(config),'--disable-build-servers'],check=True,env=consumer_env)
             verify_candidate_assets(project/'obj'/'project.assets.json',candidate,args.version)
-            subprocess.run(['dotnet','build',str(project/'Smoke.csproj'),'--no-restore','-c','Release'],check=True,env=consumer_env)
+            subprocess.run(['dotnet','build',str(project/'Smoke.csproj'),'--no-restore','-c','Release','--disable-build-servers'],check=True,env=consumer_env)
         if args.gallery:
             properties=['-p:Configuration=Release','-p:UsePublishedIconParkPackage=true',
                         '-p:EmitCompilerGeneratedFiles=false',f'-p:RestorePackagesPath={root / "packages"}']
-            subprocess.run(['dotnet','restore',str(args.gallery),'--no-cache','--configfile',str(config),*properties],check=True,env=consumer_env)
-            assets=subprocess.check_output(['dotnet','msbuild',str(args.gallery),'-getProperty:ProjectAssetsFile',*properties],text=True,env=consumer_env).strip()
+            subprocess.run(['dotnet','restore',str(args.gallery),'--no-cache','--configfile',str(config),'--disable-build-servers',*properties],check=True,env=consumer_env)
+            assets=subprocess.check_output(['dotnet','msbuild',str(args.gallery),'-nr:false','-getProperty:ProjectAssetsFile',*properties],text=True,env=consumer_env).strip()
             verify_candidate_assets(Path(assets),candidate,args.version)
-            subprocess.run(['dotnet','build',str(args.gallery),'-c','Release','--no-restore','-m:1','-nr:false',*properties],check=True,env=consumer_env)
+            subprocess.run(['dotnet','build',str(args.gallery),'-c','Release','--no-restore','-m:1','--disable-build-servers',*properties],check=True,env=consumer_env)
     return 0
 if __name__=='__main__':raise SystemExit(main())
