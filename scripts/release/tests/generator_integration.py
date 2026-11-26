@@ -1,4 +1,4 @@
-"""Run explicitly after building the Release net10 generator."""
+"""Run explicitly after building the Release net11.0 generator."""
 import json
 import shutil
 import subprocess
@@ -8,14 +8,14 @@ import unittest
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[3]
-DLL=ROOT/'.artifacts/bin/Release/net10.0/AtomUI.Icons.IconPark.Generator.dll'
+DLL=ROOT/'.artifacts/bin/Release/net11.0/AtomUI.Icons.IconPark.Generator.dll'
 
 class GeneratorInputTests(unittest.TestCase):
     def setUp(self):
         self.temporary=tempfile.TemporaryDirectory(prefix='iconpark-generator-')
         self.addCleanup(self.temporary.cleanup)
         self.root=Path(self.temporary.name)
-        self.cwd=self.root/'.artifacts/bin/Release/net10.0';self.cwd.mkdir(parents=True)
+        self.cwd=self.root/DLL.parent.relative_to(ROOT);self.cwd.mkdir(parents=True)
         self.target=self.root/'src/AtomUI.Icons.IconPark/GeneratedIcons';self.target.mkdir(parents=True)
         self.sentinel=self.target/'sentinel.txt';self.sentinel.write_text('previous valid output')
         (self.root/'gallery/IconParkGallery/Models').mkdir(parents=True)

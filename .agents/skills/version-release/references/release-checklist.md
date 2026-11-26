@@ -4,7 +4,7 @@
 
 Run `python3 scripts/release/resolve_release_version.py` before changing `build/Version.props`. Optional `--atomui-repo /path/to/AtomUIV6` checks the local v<version> tag against the Core nuspec repository commit.
 
-Statuses are `release-required`, `aligned`, `blocked`. All actual AtomUI dependencies must contain the exact latest stable Core candidate. Avalonia is derived from consistent net8.0/net10.0 Core dependency groups. When aligned, do not edit/release again; when blocked, report the missing package or metadata evidence.
+Statuses are `release-required`, `aligned`, `blocked`. All actual AtomUI dependencies must contain the exact latest stable Core candidate. Determine the Avalonia version from the consistent Core dependency groups. When aligned, report that result. When blocked, report the missing package or metadata evidence.
 
 Inspect git status, branch/upstream, previous tag range and current uncommitted changes separately. Audit public API removals/renames, icon names/defaults/geometry, TFM/dependency changes, package metadata and generated code. Check target absence in NuGet and local/remote tags. Never stage unrelated work or change `iconpark/` unless upstream synchronization was explicitly requested.
 
@@ -15,11 +15,11 @@ Default Gallery builds use project references. To verify a particular packed can
 When generator/template/icon inputs change:
 
 ```sh
-dotnet build src/AtomUI.Icons.IconPark.Generator/AtomUI.Icons.IconPark.Generator.csproj -c Release -f net10.0
-(cd .artifacts/bin/Release/net10.0 && dotnet AtomUI.Icons.IconPark.Generator.dll)
+dotnet build src/AtomUI.Icons.IconPark.Generator/AtomUI.Icons.IconPark.Generator.csproj -c Release -f net11.0
+(cd .artifacts/bin/Release/net11.0 && dotnet AtomUI.Icons.IconPark.Generator.dll)
 ```
 
-Run again and require identical outputs. Gallery `GeneratedFiles` is a tracked review snapshot: back it up outside the repository, regenerate from an empty destination with a serialized Debug net10 rebuild, compare a second clean generation, then use `-p:EmitCompilerGeneratedFiles=false` for later verification. Do not hand-edit generated registrations.
+Run again and require identical outputs. Back up the tracked Gallery `GeneratedFiles` outside the repository, regenerate from an empty destination with a serialized Debug `net11.0` rebuild, and compare a second clean generation. Use `-p:EmitCompilerGeneratedFiles=false` for later verification.
 
 ```sh
 python3 -m unittest discover -s scripts/release/tests -p 'test_*.py' -v
@@ -30,7 +30,7 @@ dotnet test tests/IconParkGallery.Tests/IconParkGallery.Tests.csproj -c Release 
 
 Repeat Debug validation; report discovered test counts, not only exit codes. Verify the independent startup probe, Gallery launch, all four themes/languages, name and tag search, 96-item batches, copy race/failure/detachment, hover, viewport geometry, visible scrollbars and boundary chaining. Do not hide failures by disabling Motion or removing size/overflow constraints.
 
-Pack the library only into a clean directory; use `validate_nupkg.py` with expected version, AtomUI version and source commit. Both net8.0 and net10.0 DLLs, aligned Core groups, LICENSE, README and logo must be present; Gallery/generator/temp files must be absent. `python3 scripts/release/smoke_consumer.py <feed> --version <version> --gallery gallery/IconParkGallery/IconParkGallery.csproj` compiles both consumer frameworks and the full Gallery with a fresh cache. Source mapping reserves the exact IconPark ID for this feed; project.assets.json must report a package reference and the candidate SHA-512. Restore the solution with default properties after the temporary cache is removed.
+Pack the library into a clean directory and use `validate_nupkg.py` with the expected version, AtomUI version, and source commit. Require DLLs and aligned Core dependency groups for net11.0, net10.0, and net8.0, alongside LICENSE, README, and logo. `python3 scripts/release/smoke_consumer.py <feed> --version <version> --gallery gallery/IconParkGallery/IconParkGallery.csproj` compiles consumers for all three frameworks and the full Gallery with a fresh cache. Source mapping reserves the exact IconPark ID for this feed. Check `project.assets.json` for the package reference, candidate SHA-512, and matching compile asset for each framework. Restore the solution with default properties after the temporary cache is removed.
 
 ## Candidate build and promotion
 

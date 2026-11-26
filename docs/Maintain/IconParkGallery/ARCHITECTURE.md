@@ -16,6 +16,6 @@ Copy feedback belongs to the attached page and latest successful request. Clipbo
 
 Brand resources have distinct roles: sidebar `atomui-oss.svg`, native window icon, package `resources/logo.png` copied from the matching AtomUI tag, and the product banner. The PNG banner is an authoring master excluded from runtime resources; only its compressed WebP ships with the Gallery.
 
-Build outputs use `.artifacts/bin/<configuration>/<framework>`, `.artifacts/<project>/obj`, and `.artifacts/Nuget/<configuration>`. Debug targets net10.0; Release libraries target net10.0 and net8.0. Gallery uses project references by default; `UsePublishedIconParkPackage=true` switches to an exact package for consumer validation.
+Build outputs use `.artifacts/bin/<configuration>/<framework>`, `.artifacts/<project>/obj`, and `.artifacts/Nuget/<configuration>`. `global.json` selects the .NET 11 SDK and Debug targets `net11.0`. Release builds target `net11.0`, `net10.0`, and `net8.0`. Gallery uses project references by default. `UsePublishedIconParkPackage=true` switches to an exact package for consumer validation.
 
 `version-release` resolves the latest complete stable AtomUI candidate before editing. CI builds one candidate and records its source, version, and hash in a manifest. The `production` job verifies the candidate and tag, obtains a short-lived key from NuGet through GitHub OIDC, and uploads the verified artifact.

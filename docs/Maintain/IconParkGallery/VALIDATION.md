@@ -4,6 +4,8 @@ Use the current `build/Version.props`; historical plan versions are not a source
 
 ## Local commands
 
+Run from the repository root with a stable .NET 11 SDK. `dotnet --version` should report `11.0.x`. Debug and the Gallery tests use `net11.0`. Release produces `net11.0`, `net10.0`, and `net8.0` assets.
+
 ```sh
 python3 scripts/release/resolve_release_version.py --atomui-repo /path/to/AtomUIV6
 python3 -m unittest discover -s scripts/release/tests -p 'test_*.py' -v
@@ -22,9 +24,9 @@ Catalog tests cover four themes, name/tag queries, 96-item batches, full icon hi
 
 CI initializes the pinned `iconpark` Git submodule during candidate checkout; generator integration fixtures read its metadata and TSX input. Do not update the submodule revision as part of release validation.
 
-Run the Release net10 generator from `.artifacts/bin/Release/net10.0`; its relative paths assume that working directory. Compare two runs. Inspect all changed files and exported icon behavior; do not hand-edit generator output. Run `python3 scripts/release/tests/generator_integration.py -v` after building the Release net10 generator; its external fixtures prove runtime JSON isolation, invalid-source preservation and no unsolicited public catalog API.
+Run the Release `net11.0` generator from `.artifacts/bin/Release/net11.0`, since it resolves source paths relative to that working directory. Compare two runs and inspect any changed generated output. After building the generator, `python3 scripts/release/tests/generator_integration.py -v` checks runtime JSON isolation, preservation of valid output on invalid input, and the public catalog API boundary.
 
-Back up Gallery GeneratedFiles outside the repository, regenerate Debug net10 from an empty directory with serialized Rebuild, repeat from empty and compare hashes. Later builds disable compiler output emission to preserve the accepted snapshot.
+Back up Gallery GeneratedFiles outside the repository, regenerate Debug `net11.0` from an empty directory with serialized Rebuild, repeat from empty and compare hashes. Later builds disable compiler output emission to preserve the accepted snapshot.
 
 ## Package and CI
 
@@ -34,7 +36,7 @@ Pack only the library into a fresh directory. Validate using `scripts/release/va
 python3 scripts/release/smoke_consumer.py /path/to/candidate-feed --version <version> --gallery gallery/IconParkGallery/IconParkGallery.csproj
 ```
 
-This reserves the exact IconPark ID for the candidate feed through PackageSourceMapping, restores into an empty temporary cache, checks project.assets.json package type and SHA-512 against the candidate bytes, and compiles net8/net10 consumers plus the full Release Gallery with UsePublishedIconParkPackage=true. These temporary consumer processes opt out of Avalonia build telemetry so its background collector cannot keep cache DLLs locked during Windows cleanup. Restore the solution with default properties afterwards because the temporary cache is removed. A dirty local draft carries the base HEAD metadata and is not an immutable CI release candidate.
+This reserves the exact IconPark ID for the candidate feed through `PackageSourceMapping` and restores into an empty temporary cache. It checks the package reference and SHA-512, verifies that each framework selects its matching IconPark DLL, and builds `net11.0`, `net10.0`, and `net8.0` consumers plus the full Release Gallery. The temporary builds disable Avalonia build telemetry and persistent build servers so Windows can remove the cache DLLs. Restore the solution with default properties after the temporary cache is removed.
 
 Preflight workflow: SourceRef is the full verified commit; dispatch ref resolves to that SHA; PublishToNuget=false. Promotion: same SourceRef plus successful CandidateRunId and PublishToNuget=true. Publication checks out the workflow SHA. If it differs from candidate SourceRef, the verifier requires candidate ancestry and an exact allowlist of release-tool-only repairs; version/dependency/product changes are rejected. This permits repairing a publisher while preserving the original tag and validated package. The published tag always peels to candidate SourceRef, not a later publisher repair commit. Read API/manifest JSON as UTF-8 independently of Windows locale. Validate run.json, manifest, SHA256SUMS and the single package before promotion. Release completion is the successful publication GitHub Actions run, including the upload step. Do not poll nuget.org, wait for index propagation, download an official package or dispatch a post-publication verification run. Push failures remain fatal; inspect failed/ambiguous upload logs before considering a retry, and never repeat an already accepted upload just because a later step failed. Actual online CI requires separate remote-action authorization.
 

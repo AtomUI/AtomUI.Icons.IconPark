@@ -17,17 +17,22 @@ class PackageValidationTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.directory = Path(self.temporary.name)
 
-    def package(self, *, version="6.2.7", dependency="6.2.7", package_id="AtomUI.Icons.IconPark", missing=None, extra=None, malformed=False):
+    def package(self, *, version="6.2.7", dependency="6.2.7", package_id="AtomUI.Icons.IconPark",
+                missing=None, extra=None, malformed=False, missing_group=None):
         path = self.directory / "AtomUI.Icons.IconPark.6.2.7.nupkg"
+        groups = "".join(
+            f'<group targetFramework="{framework}"><dependency id="AtomUI.Core" version="{dependency}" /></group>'
+            for framework in ("net8.0", "net10.0", "net11.0") if framework != missing_group
+        )
         nuspec = f'''<package><metadata><id>{package_id}</id><version>{version}</version>
           <repository commit="{'a' * 40}" />
-          <dependencies><group targetFramework="net8.0"><dependency id="AtomUI.Core" version="{dependency}" /></group>
-          <group targetFramework="net10.0"><dependency id="AtomUI.Core" version="{dependency}" /></group></dependencies>
+          <dependencies>{groups}</dependencies>
           </metadata></package>'''
         files = {
             "AtomUI.Icons.IconPark.nuspec": "not xml" if malformed else nuspec,
             "lib/net8.0/AtomUI.Icons.IconPark.dll": b"MZ-net8-fixture",
             "lib/net10.0/AtomUI.Icons.IconPark.dll": b"MZ-net10-fixture",
+            "lib/net11.0/AtomUI.Icons.IconPark.dll": b"MZ-net11-fixture",
             "LICENSE": "license", "README.nuget.md": "readme", "logo.png": b"icon",
         }
         if missing:
@@ -52,7 +57,7 @@ class PackageValidationTests(unittest.TestCase):
         report = json.loads(result.stdout)
         self.assertEqual("AtomUI.Icons.IconPark", report["package_id"])
         self.assertEqual("6.2.7", report["version"])
-        self.assertEqual(["net10.0", "net8.0"], report["frameworks"])
+        self.assertEqual(["net11.0", "net10.0", "net8.0"], report["frameworks"])
         self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), report["sha256"])
 
     def test_rejects_wrong_identity_version_or_dependency(self):
@@ -68,9 +73,15 @@ class PackageValidationTests(unittest.TestCase):
         self.assertEqual(0, result.returncode, result.stderr)
 
     def test_rejects_missing_framework_or_package_resources(self):
-        for missing in ("lib/net8.0/AtomUI.Icons.IconPark.dll", "lib/net10.0/AtomUI.Icons.IconPark.dll", "LICENSE", "README.nuget.md", "logo.png"):
+        for missing in ("lib/net8.0/AtomUI.Icons.IconPark.dll", "lib/net10.0/AtomUI.Icons.IconPark.dll",
+                        "lib/net11.0/AtomUI.Icons.IconPark.dll", "LICENSE", "README.nuget.md", "logo.png"):
             with self.subTest(missing=missing):
                 self.assertNotEqual(0, self.run_validator(self.package(missing=missing)).returncode)
+
+    def test_rejects_net11_assembly_without_the_matching_dependency_group(self):
+        result = self.run_validator(self.package(missing_group="net11.0"))
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("Dependency target frameworks", result.stderr)
 
     def test_rejects_gallery_generator_temporary_and_traversal_entries(self):
         for name in ("gallery/example.axaml", "tools/Generator.dll", "temp/file.tmp", "../outside", "lib/net9.0/AtomUI.Icons.IconPark.dll"):
