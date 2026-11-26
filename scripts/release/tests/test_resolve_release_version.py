@@ -28,6 +28,22 @@ class ReleaseResolverTests(unittest.TestCase):
         nuspec = (ROOT / ".agents/skills/version-release/tests/fixtures/atomui-core-6.2.6.nuspec").read_text()
         self.assertEqual("12.1.4", _nuspec_metadata(nuspec.replace('version="12.1.4"', 'version="[12.1.4]"'))[1])
 
+    def test_630_requires_both_ant_design_packages(self):
+        from release_core import ATOMUI_PACKAGES
+        from resolve_release_version import resolve_release
+
+        nuspec = (ROOT / ".agents/skills/version-release/tests/fixtures/atomui-core-6.2.6.nuspec").read_text()
+        nuspec = nuspec.replace("6.2.6", "6.3.0").replace("12.1.4", "12.1.6")
+        indexes = {name: ["6.3.0"] for name in ATOMUI_PACKAGES}
+        indexes["AtomUI.Icons.IconPark"] = ["6.2.7"]
+        result = resolve_release(indexes, nuspec)
+        self.assertEqual("blocked", result.status)
+        self.assertEqual(("AtomUI.DesignLanguages.AntDesign", "AtomUI.Desktop.Controls.Themes.AntDesign"),
+                         result.missing_packages)
+        for name in result.missing_packages:
+            indexes[name] = ["6.3.0"]
+        self.assertEqual("release-required", resolve_release(indexes, nuspec).status)
+
     def test_malformed_and_missing_framework_block(self):
         from resolve_release_version import resolve_release
         result = resolve_release({}, "broken")

@@ -22,8 +22,9 @@ public class IconParkGalleryModuleTests
 
         configuration.Branding.AppName.ShouldBe("AtomUI IconPark Icons");
         configuration.Branding.Logo.ShouldBe("avares://IconParkGallery/Assets/atomui-oss.svg");
-        configuration.Branding.VersionText.ShouldBe("v6.2.7");
-        GalleryVersionInfo.DisplayVersion.ShouldBe("v6.2.7");
+        var packageVersion = typeof(AtomUI.Icons.IconPark.IconParkIcon).Assembly.GetName().Version!.ToString(3);
+        configuration.Branding.VersionText.ShouldBe($"v{packageVersion}");
+        GalleryVersionInfo.DisplayVersion.ShouldBe($"v{packageVersion}");
 
         var links = configuration.Branding.Links.ToDictionary(link => link.Key.Value, link => link.Uri);
         links["Website"].ShouldBe(GalleryProjectLinks.Website);

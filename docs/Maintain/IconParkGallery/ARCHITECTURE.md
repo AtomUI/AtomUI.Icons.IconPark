@@ -2,6 +2,8 @@
 
 The Gallery consumes the public AtomUI GalleryBase shell. `IconParkGalleryModule` owns immutable branding, navigation and lazy route/view factories; it reads `IconCategoryCatalog.Categories`, generated from IconPark's source configuration without constructing an AvaloniaObject during configuration. The independent-process startup test checks that no Dispatcher is created and has an intentional AvaloniaObject negative control.
 
+The desktop and headless test hosts enable Ant Design and its desktop control values at startup, with Daybreak Blue as the default. The shared Gallery registers its control package and derives its catalog tokens from the active language's global tokens.
+
 The sidebar contains Overview, Community and an expanded Categories group with 39 localized child routes and semantic outlined icons. Categories is not a route. The 41 pages use three view implementations under `Features`: Overview, Community and IconCatalog. `IconParkNavigation` adapts the configured NavMenu, accessible collapse action and language changes. GalleryBase owns shared theme/language/navigation presentation; WorkspaceWindow wires the native titlebar and Settings/Theme/Language menu to the shared commands.
 
 Overview displays the version-free 1536×512 IconPark banner and three versioned install-command tabs. `GalleryVersionInfo` reads compiled IconParkVersion metadata. The browse action routes internally to Abstract. Community retains the final AtomUI reference layout and official SVG/QR assets; its 820-wide content can scroll horizontally at narrow widths. SVG variants follow the active theme.
@@ -16,4 +18,4 @@ Brand resources have distinct roles: sidebar `atomui-oss.svg`, native window ico
 
 Build outputs use `.artifacts/bin/<configuration>/<framework>`, `.artifacts/<project>/obj`, and `.artifacts/Nuget/<configuration>`. Debug targets net10.0; Release libraries target net10.0 and net8.0. Gallery uses project references by default; `UsePublishedIconParkPackage=true` switches to an exact package for consumer validation.
 
-`version-release` resolves the latest complete stable AtomUI candidate before editing. A complete release request authorizes the normal audited release sequence; a dependency-only or planning request does not. CI builds one candidate with source/version/hash manifest. Publication consumes a successful CandidateRunId and never rebuilds. NuGet's signature may change the archive hash; original ZIP entries must remain identical.
+`version-release` resolves the latest complete stable AtomUI candidate before editing. CI builds one candidate and records its source, version, and hash in a manifest. The `production` job verifies the candidate and tag, obtains a short-lived key from NuGet through GitHub OIDC, and uploads the verified artifact.

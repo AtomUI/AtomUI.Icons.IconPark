@@ -25,6 +25,7 @@ ATOMUI_PACKAGES = (
     "AtomUI.Controls.I18n.PtBR",
     "AtomUI.Desktop.Controls.I18n.PtBR",
 )
+ANT_DESIGN_PACKAGES = ("AtomUI.DesignLanguages.AntDesign", "AtomUI.Desktop.Controls.Themes.AntDesign")
 ICONPARK_PACKAGE = "AtomUI.Icons.IconPark"
 NUGET_FLAT_CONTAINER = "https://api.nuget.org/v3-flatcontainer"
 STABLE_VERSION_PATTERN = re.compile(
@@ -95,6 +96,19 @@ def _package_versions(
         raise ReleaseResolutionError(f"missing NuGet index for {package_id}") from error
 
 
+def _required_atomui_packages(version: str) -> tuple[str, ...]:
+    parsed = _parse_stable_version(version)
+    if parsed is not None and parsed >= (6, 3, 0, 0):
+        return (*ATOMUI_PACKAGES, *ANT_DESIGN_PACKAGES)
+    return ATOMUI_PACKAGES
+
+
+def _missing_atomui_packages(package_indexes: Mapping[str, Sequence[str]], version: str) -> tuple[str, ...]:
+    by_lower_name = {name.lower(): versions for name, versions in package_indexes.items()}
+    return tuple(package for package in _required_atomui_packages(version)
+                 if version not in by_lower_name.get(package.lower(), ()))
+
+
 def _dependency_version(raw_version: str, dependency_id: str) -> str:
     match = re.fullmatch(r"\[?(\d+\.\d+\.\d+(?:\.\d+)?)\]?", raw_version)
     if match is None:
@@ -158,8 +172,7 @@ def resolve_release(
     package_indexes: Mapping[str, Sequence[str]], atomui_core_nuspec: str
 ) -> ReleaseResolution:
     atomui_version = _latest_stable("AtomUI.Core", _package_versions(package_indexes, "AtomUI.Core"))
-    missing = [package for package in ATOMUI_PACKAGES
-               if atomui_version not in _package_versions(package_indexes, package)]
+    missing = _missing_atomui_packages(package_indexes, atomui_version)
     if missing:
         raise ReleaseResolutionError(
             "AtomUI latest stable versions differ: missing " + atomui_version + " in " + ", ".join(missing))
@@ -214,7 +227,7 @@ def _read_text(url: str) -> str:
 
 def _fetch_package_indexes() -> Mapping[str, Sequence[str]]:
     package_indexes = {}
-    for package_id in (*ATOMUI_PACKAGES, ICONPARK_PACKAGE):
+    for package_id in (*ATOMUI_PACKAGES, *ANT_DESIGN_PACKAGES, ICONPARK_PACKAGE):
         url = f"{NUGET_FLAT_CONTAINER}/{package_id.lower()}/index.json"
         document = _read_json(url)
         versions = document.get("versions")

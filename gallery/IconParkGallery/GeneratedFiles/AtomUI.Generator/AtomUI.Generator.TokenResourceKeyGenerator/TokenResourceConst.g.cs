@@ -6,6 +6,7 @@ namespace IconParkGallery.Controls.DesignTokens
 {
     public enum IconGalleryTokenKind
     {
+        EmptyTitleFontSize,
         GalleryIconSize,
         InfoItemSize,
         SearchInputMargin,
@@ -15,6 +16,7 @@ namespace IconParkGallery.Controls.DesignTokens
     {
         BorderRadius = (int)SharedTokenKind.BorderRadius,
         BorderRadiusLG = (int)SharedTokenKind.BorderRadiusLG,
+        BorderRadiusMD = (int)SharedTokenKind.BorderRadiusMD,
         BorderRadiusOuter = (int)SharedTokenKind.BorderRadiusOuter,
         BorderRadiusSM = (int)SharedTokenKind.BorderRadiusSM,
         BorderRadiusXS = (int)SharedTokenKind.BorderRadiusXS,
@@ -130,6 +132,7 @@ namespace IconParkGallery.Controls.DesignTokens
         ControlItemBgActiveDisabled = (int)SharedTokenKind.ControlItemBgActiveDisabled,
         ControlItemBgActiveHover = (int)SharedTokenKind.ControlItemBgActiveHover,
         ControlItemBgHover = (int)SharedTokenKind.ControlItemBgHover,
+        ControlItemColorActive = (int)SharedTokenKind.ControlItemColorActive,
         ControlOutlineWidth = (int)SharedTokenKind.ControlOutlineWidth,
         ControlPaddingHorizontal = (int)SharedTokenKind.ControlPaddingHorizontal,
         ControlPaddingHorizontalSM = (int)SharedTokenKind.ControlPaddingHorizontalSM,
@@ -155,6 +158,7 @@ namespace IconParkGallery.Controls.DesignTokens
         IconSizeLG = (int)SharedTokenKind.IconSizeLG,
         IconSizeSM = (int)SharedTokenKind.IconSizeSM,
         IconSizeXS = (int)SharedTokenKind.IconSizeXS,
+        InputActiveBorderColor = (int)SharedTokenKind.InputActiveBorderColor,
         InputActiveShadow = (int)SharedTokenKind.InputActiveShadow,
         InputContentMargin = (int)SharedTokenKind.InputContentMargin,
         InputErrorActiveShadow = (int)SharedTokenKind.InputErrorActiveShadow,
@@ -268,9 +272,10 @@ namespace IconParkGallery.Controls.DesignTokens
         WaveStartOpacity = (int)SharedTokenKind.WaveStartOpacity,
         ZIndexBase = (int)SharedTokenKind.ZIndexBase,
         ZIndexPopupBase = (int)SharedTokenKind.ZIndexPopupBase,
-        GalleryIconSize = -1,
-        InfoItemSize = -2,
-        SearchInputMargin = -3,
+        EmptyTitleFontSize = -1,
+        GalleryIconSize = -2,
+        InfoItemSize = -3,
+        SearchInputMargin = -4,
     }
 
     public static class IconGalleryTokens
@@ -294,14 +299,14 @@ namespace IconParkGallery.Controls.DesignTokens
             var slot = (int)kind;
             if (slot >= 0)
             {
-                if ((uint)slot >= 255u)
+                if ((uint)slot >= 258u)
                 {
                     throw new global::System.ArgumentOutOfRangeException(nameof(kind));
                 }
                 return ControlTokenResourceKey.Global(IconGalleryTokens.Identity, (SharedTokenKind)slot);
             }
             var ownSlot = -1 - slot;
-            if ((uint)ownSlot < 3u)
+            if ((uint)ownSlot < 4u)
             {
                 return (IconGalleryTokenKind)ownSlot;
             }
@@ -313,6 +318,7 @@ namespace IconParkGallery.Controls.DesignTokens
     {
         BorderRadius = (int)SharedTokenKind.BorderRadius,
         BorderRadiusLG = (int)SharedTokenKind.BorderRadiusLG,
+        BorderRadiusMD = (int)SharedTokenKind.BorderRadiusMD,
         BorderRadiusOuter = (int)SharedTokenKind.BorderRadiusOuter,
         BorderRadiusSM = (int)SharedTokenKind.BorderRadiusSM,
         BorderRadiusXS = (int)SharedTokenKind.BorderRadiusXS,
@@ -428,6 +434,7 @@ namespace IconParkGallery.Controls.DesignTokens
         ControlItemBgActiveDisabled = (int)SharedTokenKind.ControlItemBgActiveDisabled,
         ControlItemBgActiveHover = (int)SharedTokenKind.ControlItemBgActiveHover,
         ControlItemBgHover = (int)SharedTokenKind.ControlItemBgHover,
+        ControlItemColorActive = (int)SharedTokenKind.ControlItemColorActive,
         ControlOutlineWidth = (int)SharedTokenKind.ControlOutlineWidth,
         ControlPaddingHorizontal = (int)SharedTokenKind.ControlPaddingHorizontal,
         ControlPaddingHorizontalSM = (int)SharedTokenKind.ControlPaddingHorizontalSM,
@@ -453,6 +460,7 @@ namespace IconParkGallery.Controls.DesignTokens
         IconSizeLG = (int)SharedTokenKind.IconSizeLG,
         IconSizeSM = (int)SharedTokenKind.IconSizeSM,
         IconSizeXS = (int)SharedTokenKind.IconSizeXS,
+        InputActiveBorderColor = (int)SharedTokenKind.InputActiveBorderColor,
         InputActiveShadow = (int)SharedTokenKind.InputActiveShadow,
         InputContentMargin = (int)SharedTokenKind.InputContentMargin,
         InputErrorActiveShadow = (int)SharedTokenKind.InputErrorActiveShadow,
@@ -589,7 +597,7 @@ namespace IconParkGallery.Controls.DesignTokens
             var slot = (int)kind;
             if (slot >= 0)
             {
-                if ((uint)slot >= 255u)
+                if ((uint)slot >= 258u)
                 {
                     throw new global::System.ArgumentOutOfRangeException(nameof(kind));
                 }

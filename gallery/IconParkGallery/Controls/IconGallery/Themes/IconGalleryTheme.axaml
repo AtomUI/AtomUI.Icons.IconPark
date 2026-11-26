@@ -34,19 +34,21 @@
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
                         </atom:ScrollViewer>
+                        <!-- layout -->
                         <Border Name="IconGalleryEmptyState"
                                 IsVisible="{Binding !HasMatches, RelativeSource={RelativeSource TemplatedParent}}"
                                 IsHitTestVisible="False"
                                 Padding="24">
+                            <!-- layout -->
                             <StackPanel HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
                                         Spacing="8">
                                 <atom:TextBlock Text="{TemplateBinding EmptyTitle}"
-                                                FontSize="18"
+                                                FontSize="{gallery:IconGalleryTokenResource EmptyTitleFontSize}"
                                                 FontWeight="SemiBold"
                                                 TextAlignment="Center" />
                                 <atom:TextBlock Text="{TemplateBinding EmptyDescription}"
-                                                Foreground="{atom:SharedTokenResource ColorTextSecondary}"
+                                                Foreground="{gallery:IconGalleryTokenResource ColorTextSecondary}"
                                                 TextAlignment="Center"
                                                 TextWrapping="Wrap" />
                             </StackPanel>
@@ -56,7 +58,7 @@
             </ControlTemplate>
         </Setter>
 
-        <Setter Property="IsMotionEnabled" Value="{atom:SharedTokenResource EnableMotion}" />
+        <Setter Property="IsMotionEnabled" Value="{gallery:IconGalleryTokenResource EnableMotion}" />
         <Style Selector="^ /template/ atom|SearchEdit#PART_SearchInput">
             <Setter Property="Margin"
                     Value="{gallery:IconGalleryTokenResource SearchInputMargin}" />

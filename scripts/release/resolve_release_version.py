@@ -23,7 +23,7 @@ def resolve_release(package_indexes, nuspec):
     missing = ()
     try:
         candidate = core._latest_stable("AtomUI.Core", core._package_versions(package_indexes, "AtomUI.Core"))
-        missing = tuple(p for p in core.ATOMUI_PACKAGES if candidate not in package_indexes.get(p, ()))
+        missing = core._missing_atomui_packages(package_indexes, candidate)
         resolution = core.resolve_release(package_indexes, nuspec)
         return ReleaseDecision("release-required" if resolution.needs_release else "aligned",
             resolution.atomui_version, resolution.published_iconpark_version,

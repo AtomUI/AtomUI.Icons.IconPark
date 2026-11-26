@@ -100,6 +100,11 @@ jobs:
   publish:
     if: ${{ inputs.PublishToNuget }}
     runs-on: windows-latest
+    environment: production
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
     env:
       PYTHONUTF8: '1'
     steps:
@@ -130,7 +135,7 @@ jobs:
           run-id: ${{ inputs.CandidateRunId }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/iconpark-candidate
-      - name: Verify run provenance, tag and artifact; publish without rebuilding
+      - name: Verify run provenance, tag and artifact
         shell: pwsh
         env:
           SOURCE_REF: ${{ inputs.SourceRef }}
@@ -138,7 +143,6 @@ jobs:
           CANDIDATE_RUN_ID: ${{ inputs.CandidateRunId }}
           REPOSITORY: ${{ github.repository }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
         run: |
           $ErrorActionPreference = 'Stop'
           $packageDir = Join-Path $env:RUNNER_TEMP 'iconpark-candidate'
@@ -152,7 +156,21 @@ jobs:
           git fetch origin "refs/tags/v${version}:refs/tags/v${version}"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if ((git cat-file -t "v$version") -ne 'tag' -or (git rev-parse "v$version^{}") -ne $env:SOURCE_REF) { throw 'Annotated release tag must point to candidate source' }
-          if ([string]::IsNullOrWhiteSpace($env:NUGET_API_KEY)) { throw 'NUGET_API_KEY is not configured' }
+      - name: Get a short-lived NuGet API key
+        id: login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: chinware
+      - name: Publish verified package to NuGet.org
+        shell: pwsh
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $packageDir = Join-Path $env:RUNNER_TEMP 'iconpark-candidate'
+          [xml]$versions = Get-Content build/Version.props
+          $version = [string]$versions.Project.PropertyGroup.IconParkVersion
+          if ([string]::IsNullOrWhiteSpace($env:NUGET_API_KEY)) { throw 'NuGet trusted publishing did not provide a temporary API key' }
           $package = Get-ChildItem $packageDir -Filter '*.nupkg'
           dotnet nuget push $package.FullName --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json
           if ($LASTEXITCODE -ne 0) { throw 'Push failed or was ambiguous; stop and inspect the Actions log before any retry' }

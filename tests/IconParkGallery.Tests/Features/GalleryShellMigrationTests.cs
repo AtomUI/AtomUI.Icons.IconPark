@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Avalonia.Headless.XUnit;
 using IconInfoRepository = IconParkGallery.Models.IconMetaInfoRepository;
 using AtomUI;
@@ -172,7 +173,7 @@ public class GalleryShellMigrationTests
     [InlineData(1040, 720)]
     [InlineData(520, 720)]
     [InlineData(520, 520)]
-    public void Workspace_window_preserves_the_complete_shell_geometry_and_collapse_contract(
+    public async Task Workspace_window_preserves_the_complete_shell_geometry_and_collapse_contract(
         double width,
         double height)
     {
@@ -248,13 +249,16 @@ public class GalleryShellMigrationTests
             var targetSidebarWidth = initialCollapsed
                 ? IconParkGalleryModule.GetConfiguration().Shell.SidebarWidth
                 : navMenu.InlineCollapsedWidth;
-            SpinWait.SpinUntil(() =>
+            // Let the dispatcher advance the render timer while the sidebar animates.
+            var elapsed = Stopwatch.StartNew();
+            while (Math.Abs(sidebar.Bounds.Width - targetSidebarWidth) > 0.5 &&
+                   elapsed.Elapsed < TimeSpan.FromSeconds(3))
             {
-                Dispatcher.UIThread.RunJobs();
+                await Task.Delay(16);
                 window.UpdateLayout();
-                return Math.Abs(sidebar.Bounds.Width - targetSidebarWidth) <= 0.5;
-            }, TimeSpan.FromSeconds(3)).ShouldBeTrue(
-                $"sidebar collapse animation should reach its target width of {targetSidebarWidth}");
+            }
+            sidebar.Bounds.Width.ShouldBe(targetSidebarWidth, 0.5,
+                "sidebar collapse animation should reach its configured target width");
             using var toggledFrame = window.CaptureRenderedFrame();
 
             navMenu.IsInlineCollapsed.ShouldBe(!initialCollapsed);
