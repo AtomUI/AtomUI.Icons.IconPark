@@ -24,6 +24,7 @@
         <PackageVersion Include="AtomUI.Desktop.Controls.Themes.AntDesign" Version="$(AtomUIVersion)"/>
         <PackageVersion Include="AtomUI.Controls.I18n.PtBR" Version="$(AtomUIVersion)"/>
         <PackageVersion Include="AtomUI.Desktop.Controls.I18n.PtBR" Version="$(AtomUIVersion)"/>
+        <PackageVersion Include="AtomUI.Fonts.AlibabaSans" Version="$(AtomUIVersion)"/>
         <PackageVersion Include="AtomUI.Icons.AntDesign" Version="$(AtomUIVersion)"/>
         <PackageVersion Include="AtomUI.Icons.Shared" Version="$(AtomUIVersion)"/>
         <PackageVersion Include="AtomUI.Generator" Version="$(AtomUIVersion)"/>

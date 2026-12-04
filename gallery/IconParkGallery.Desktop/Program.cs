@@ -1,4 +1,5 @@
 ﻿using AtomUI;
+using AtomUI.Fonts.AlibabaSans;
 using Avalonia;
 using ReactiveUI.Avalonia;
 
@@ -45,6 +46,7 @@ internal class Program
                 build.ConfigureViewLocator(locator => IconParkGalleryModule.RegisterViews(locator)))
             .UseAtomUIPlatformDetect(windowingPlatform)
             .WithAtomUIDefaultOptions()
+            .WithFontAlibabaSans()
             .UseAtomUI(GalleryApplication.Configure);
 #if DEBUG
         builder = builder.WithDeveloperTools();

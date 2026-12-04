@@ -5,5 +5,6 @@ namespace IconParkGallery.Controls
     partial class IconGalleryToken : global::AtomUI.Theme.DesignTokens.IControlToken
     {
         static global::AtomUI.Theme.Schema.ControlTokenIdentity global::AtomUI.Theme.DesignTokens.IControlToken.ControlIdentity => global::IconParkGallery.Controls.DesignTokens.IconGalleryTokens.Identity;
+        static string global::AtomUI.Theme.DesignTokens.IControlToken.TokenSchemaDigest => "82abd803a19676b754415035a34ba92da7801e5bef8a8d2185c24f715bbf03e0";
     }
 }

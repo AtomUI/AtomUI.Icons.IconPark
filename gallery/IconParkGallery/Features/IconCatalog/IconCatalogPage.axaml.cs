@@ -9,7 +9,6 @@ using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using IconParkGallery.Controls;
 using IconParkGallery.Localization;
-using FlexDirection = AtomUI.Controls.FlexDirection;
 using IconParkIconInfoItem = IconParkGallery.Controls.IconInfoItem;
 
 namespace IconParkGallery.Features.IconCatalog;

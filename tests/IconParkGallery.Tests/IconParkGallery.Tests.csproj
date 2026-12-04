@@ -13,6 +13,7 @@
         <PackageReference Include="AtomUI.Desktop.Controls.I18n.PtBR" />
         <PackageReference Include="AtomUI.Desktop.Controls.Themes.AntDesign" />
         <PackageReference Include="AtomUI.DesignLanguages.AntDesign" />
+        <PackageReference Include="AtomUI.Fonts.AlibabaSans" />
         <PackageReference Include="Microsoft.NET.Test.Sdk" />
         <PackageReference Include="Shouldly" />
         <PackageReference Include="xunit.v3" />

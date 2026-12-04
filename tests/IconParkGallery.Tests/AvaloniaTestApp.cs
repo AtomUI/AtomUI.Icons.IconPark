@@ -2,6 +2,7 @@ using AtomUI;
 using AtomUI.Desktop.Controls;
 using AtomUI.Desktop.Controls.Themes.AntDesign;
 using AtomUI.DesignLanguages.AntDesign;
+using AtomUI.Fonts.AlibabaSans;
 using AtomUI.Toolkits.GalleryBase;
 using Avalonia;
 using Avalonia.Headless;
@@ -45,6 +46,7 @@ public static class TestAppBuilder
                          .UseReactiveUI(build =>
                              build.ConfigureViewLocator(locator =>
                                  global::IconParkGallery.IconParkGalleryModule.RegisterViews(locator)))
+                         .WithFontAlibabaSans()
                          .UseAtomUI(builder =>
                          {
                              BaseGalleryApplication.ConfigureCore(builder);
